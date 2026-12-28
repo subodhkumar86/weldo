@@ -33,6 +33,26 @@ $fallbackCatalogue = require BASE_PATH . '/config/catalogue.php';
 
 date_default_timezone_set($config['app']['timezone'] ?? 'Asia/Kolkata');
 
+// Safe global exception handler (logs to storage/logs and renders branded 500 page in production)
+set_exception_handler(static function (Throwable $e) use ($config): void {
+    $logDir = BASE_PATH . '/storage/logs';
+    if (!is_dir($logDir)) {
+        @mkdir($logDir, 0755, true);
+    }
+    @error_log('[' . date('Y-m-d H:i:s') . '] ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine() . PHP_EOL, 3, $logDir . '/app.log');
+    http_response_code(500);
+    if (!empty($config['app']['debug'])) {
+        echo '<pre style="padding:20px;font-family:monospace;">' . htmlspecialchars((string)$e, ENT_QUOTES, 'UTF-8') . '</pre>';
+        return;
+    }
+    $errView = BASE_PATH . '/app/Views/errors/500.php';
+    if (is_file($errView)) {
+        require $errView;
+    } else {
+        echo '500 — Internal Server Error';
+    }
+});
+
 App\Core\Security::initSession($config['security']['session_name'] ?? 'WELDO_SID');
 
 $pdo = App\Core\Database::connect($config['database'] ?? []);

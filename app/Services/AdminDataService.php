@@ -45,24 +45,24 @@ final class AdminDataService
             return $stats;
         }
 
-        $stats['total_leads'] = (int)$this->pdo->query('SELECT COUNT(*) FROM leads')->fetchColumn();
-        $stats['new_leads'] = (int)$this->pdo->query('SELECT COUNT(*) FROM leads WHERE status = "new"')->fetchColumn();
-        $stats['demo_requests'] = (int)$this->pdo->query('SELECT COUNT(*) FROM leads WHERE form_type = "demo"')->fetchColumn();
-        $stats['pending_followups'] = (int)$this->pdo->query('SELECT COUNT(*) FROM leads WHERE next_followup_at IS NOT NULL AND next_followup_at != "" AND status NOT IN ("won","lost")')->fetchColumn();
-        $stats['won_leads'] = (int)$this->pdo->query('SELECT COUNT(*) FROM leads WHERE status = "won"')->fetchColumn();
-        $stats['lost_leads'] = (int)$this->pdo->query('SELECT COUNT(*) FROM leads WHERE status = "lost"')->fetchColumn();
+        $stats['total_leads'] = (int)$this->pdo->query("SELECT COUNT(*) FROM leads")->fetchColumn();
+        $stats['new_leads'] = (int)$this->pdo->query("SELECT COUNT(*) FROM leads WHERE status = 'new'")->fetchColumn();
+        $stats['demo_requests'] = (int)$this->pdo->query("SELECT COUNT(*) FROM leads WHERE form_type = 'demo'")->fetchColumn();
+        $stats['pending_followups'] = (int)$this->pdo->query("SELECT COUNT(*) FROM leads WHERE next_followup_at IS NOT NULL AND next_followup_at != '' AND status NOT IN ('won','lost')")->fetchColumn();
+        $stats['won_leads'] = (int)$this->pdo->query("SELECT COUNT(*) FROM leads WHERE status = 'won'")->fetchColumn();
+        $stats['lost_leads'] = (int)$this->pdo->query("SELECT COUNT(*) FROM leads WHERE status = 'lost'")->fetchColumn();
 
-        foreach ($this->pdo->query('SELECT status, COUNT(*) AS cnt FROM leads GROUP BY status')->fetchAll() as $r) {
+        foreach ($this->pdo->query("SELECT status, COUNT(*) AS cnt FROM leads GROUP BY status")->fetchAll() as $r) {
             $stats['status_counts'][$r['status']] = (int)$r['cnt'];
         }
 
-        $stats['product_counts'] = $this->pdo->query('
-            SELECT COALESCE(p.name, "General / Unspecified") AS product_name, COUNT(l.id) AS cnt
+        $stats['product_counts'] = $this->pdo->query("
+            SELECT COALESCE(p.name, 'General / Unspecified') AS product_name, COUNT(l.id) AS cnt
             FROM leads l
             LEFT JOIN products p ON p.id = l.product_id
             GROUP BY product_name
             ORDER BY cnt DESC
-        ')->fetchAll();
+        ")->fetchAll();
 
         // Monthly Lead Trends (last 6 months, compatible with both SQLite and MySQL)
         $months = [];
@@ -169,7 +169,7 @@ final class AdminDataService
         $this->pdo->prepare('UPDATE leads SET status = ?, assigned_to = ?, next_followup_at = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')
             ->execute([$status, $assignedTo, $followup, $id]);
 
-        $this->pdo->prepare('INSERT INTO lead_activities (lead_id, admin_user_id, action, details) VALUES (?, ?, "lead_updated", ?)')
+        $this->pdo->prepare("INSERT INTO lead_activities (lead_id, admin_user_id, action, details) VALUES (?, ?, 'lead_updated', ?)")
             ->execute([$id, $adminId, "Status set to {$status}" . ($followup ? ", follow-up: {$followup}" : '')]);
 
         $note = trim((string)($data['note'] ?? ''));

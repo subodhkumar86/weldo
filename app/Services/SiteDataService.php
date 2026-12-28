@@ -186,7 +186,7 @@ final class SiteDataService
         if (!$this->pdo) {
             return [];
         }
-        $stmt = $this->pdo->prepare('SELECT * FROM blog_posts WHERE status = "published" ORDER BY published_at DESC, id DESC LIMIT ?');
+        $stmt = $this->pdo->prepare("SELECT * FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC, id DESC LIMIT ?");
         $stmt->bindValue(1, $limit, PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchAll();
@@ -197,7 +197,7 @@ final class SiteDataService
         if (!$this->pdo) {
             return null;
         }
-        $stmt = $this->pdo->prepare('SELECT * FROM blog_posts WHERE slug = ? AND status = "published" LIMIT 1');
+        $stmt = $this->pdo->prepare("SELECT * FROM blog_posts WHERE slug = ? AND status = 'published' LIMIT 1");
         $stmt->execute([$slug]);
         $row = $stmt->fetch();
         return $row ?: null;

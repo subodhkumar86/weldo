@@ -67,13 +67,13 @@ final class LeadService
         $isDuplicate = $existing ? 1 : 0;
         $dupOfId = $existing ? (int)$existing['id'] : null;
 
-        $stmt = $this->pdo->prepare('
+        $stmt = $this->pdo->prepare("
             INSERT INTO leads (
                 lead_code, form_type, full_name, business_name, phone, email, location,
                 product_id, plan_tier, industry_name, business_size, requirements,
                 enquiry_source, source_url, is_duplicate, duplicate_of_lead_id, status, ip_address
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "new", ?)
-        ');
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?)
+        ");
         $stmt->execute([
             $leadCode, $formType, $fullName, $businessName, $phone, $email, $location,
             $productId, $planTier !== '' ? $planTier : null, $industryName, $businessSize, $requirements,
@@ -84,7 +84,7 @@ final class LeadService
 
         // If demo request, also record in demo_requests
         if ($formType === 'demo') {
-            $demoStmt = $this->pdo->prepare('INSERT INTO demo_requests (lead_id, preferred_date, preferred_slot, demo_mode, demo_status) VALUES (?, ?, ?, ?, "requested")');
+            $demoStmt = $this->pdo->prepare("INSERT INTO demo_requests (lead_id, preferred_date, preferred_slot, demo_mode, demo_status) VALUES (?, ?, ?, ?, 'requested')");
             $demoStmt->execute([
                 $leadId,
                 !empty($input['preferred_date']) ? (string)$input['preferred_date'] : null,
