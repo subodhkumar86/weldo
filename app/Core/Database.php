@@ -64,6 +64,29 @@ final class Database
 
             if ($isNew) {
                 self::bootstrapSqlite(self::$instance);
+            } else {
+                self::$instance->exec("
+                    CREATE TABLE IF NOT EXISTS testimonials (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        client_name TEXT NOT NULL,
+                        company_name TEXT NOT NULL,
+                        role_title TEXT,
+                        quote TEXT NOT NULL,
+                        product_id INTEGER,
+                        is_published INTEGER NOT NULL DEFAULT 1,
+                        sort_order INTEGER NOT NULL DEFAULT 0
+                    );
+                    CREATE TABLE IF NOT EXISTS media_library (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        file_name TEXT NOT NULL,
+                        file_path TEXT NOT NULL,
+                        mime_type TEXT NOT NULL,
+                        file_size INTEGER NOT NULL,
+                        alt_text TEXT,
+                        uploaded_by INTEGER,
+                        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                    );
+                ");
             }
 
             return self::$instance;
@@ -240,6 +263,16 @@ final class Database
                 setting_value TEXT,
                 setting_group TEXT NOT NULL DEFAULT 'general',
                 updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+            );
+            CREATE TABLE IF NOT EXISTS testimonials (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                client_name TEXT NOT NULL,
+                company_name TEXT NOT NULL,
+                role_title TEXT,
+                quote TEXT NOT NULL,
+                product_id INTEGER,
+                is_published INTEGER NOT NULL DEFAULT 1,
+                sort_order INTEGER NOT NULL DEFAULT 0
             );
             CREATE TABLE IF NOT EXISTS media_library (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,

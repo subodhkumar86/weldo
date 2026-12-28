@@ -9,9 +9,12 @@
 
 <section class="section">
   <div class="container">
+    <div style="max-width:520px;margin:0 auto 28px;">
+      <input type="search" class="form-control" placeholder="Search FAQs (e.g., cloud, installation, 50%, discount, panel)..." data-faq-search aria-label="Search FAQs">
+    </div>
     <div class="faq-list">
       <?php foreach ($faqs as $idx => $faq): ?>
-        <div class="faq-item <?= $idx === 0 ? 'open' : '' ?>">
+        <div class="faq-item <?= $idx === 0 ? 'open' : '' ?>" data-faq-item data-faq-text="<?= e($faq['question'] . ' ' . $faq['answer']) ?>">
           <button type="button" class="faq-q" aria-expanded="<?= $idx === 0 ? 'true' : 'false' ?>">
             <span><?= e($faq['question']) ?></span>
             <span>+</span>

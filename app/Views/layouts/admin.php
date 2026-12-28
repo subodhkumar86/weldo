@@ -16,8 +16,8 @@ unset($_SESSION['admin_flash']);
     <aside class="admin-sidebar">
       <div class="admin-brand">
         <div>
-          <strong style="color:#fff;font-size:1.15rem;letter-spacing:0.06em;">WELDO</strong>
-          <div style="font-size:0.74rem;color:#7DD3FC;">Admin CMS &amp; Lead CRM</div>
+          <img src="/assets/img/weldo-logo-white.svg" alt="WELDO" height="28" style="margin-bottom:4px;">
+          <div style="font-size:0.72rem;color:#7DD3FC;">Admin CMS &amp; Lead CRM</div>
         </div>
         <a href="/" target="_blank" style="font-size:0.75rem;color:#94A3B8;">Site &nearr;</a>
       </div>
@@ -29,6 +29,7 @@ unset($_SESSION['admin_flash']);
         <li><a href="/admin/pricing" class="<?= ($adminNav ?? '') === 'pricing' ? 'active' : '' ?>">Pricing &amp; 10% Promo</a></li>
         <li><a href="/admin/products" class="<?= ($adminNav ?? '') === 'products' ? 'active' : '' ?>">Official Products (4)</a></li>
         <li><a href="/admin/faqs" class="<?= ($adminNav ?? '') === 'faqs' ? 'active' : '' ?>">FAQs CMS</a></li>
+        <li><a href="/admin/testimonials" class="<?= ($adminNav ?? '') === 'testimonials' ? 'active' : '' ?>">Testimonials CMS</a></li>
         <li><a href="/admin/blog" class="<?= ($adminNav ?? '') === 'blog' ? 'active' : '' ?>">Blog &amp; Resources</a></li>
         <li><a href="/admin/media" class="<?= ($adminNav ?? '') === 'media' ? 'active' : '' ?>">Media Library</a></li>
         <li><a href="/admin/users" class="<?= ($adminNav ?? '') === 'users' ? 'active' : '' ?>">Users &amp; Roles</a></li>

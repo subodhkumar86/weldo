@@ -36,6 +36,7 @@ final class AdminDataService
             'lost_leads' => 0,
             'status_counts' => array_fill_keys(array_keys(self::LEAD_STATUSES), 0),
             'product_counts' => [],
+            'monthly_trends' => [],
             'recent_leads' => [],
             'recent_audit' => [],
         ];
@@ -62,6 +63,19 @@ final class AdminDataService
             GROUP BY product_name
             ORDER BY cnt DESC
         ')->fetchAll();
+
+        // Monthly Lead Trends (last 6 months, compatible with both SQLite and MySQL)
+        $months = [];
+        for ($m = 5; $m >= 0; $m--) {
+            $ym = date('Y-m', strtotime("-{$m} months"));
+            $months[$ym] = ['label' => date('M Y', strtotime($ym . '-01')), 'count' => 0];
+        }
+        foreach ($this->pdo->query('SELECT substr(created_at, 1, 7) AS ym, COUNT(*) AS cnt FROM leads GROUP BY ym')->fetchAll() as $mr) {
+            if (isset($months[$mr['ym']])) {
+                $months[$mr['ym']]['count'] = (int)$mr['cnt'];
+            }
+        }
+        $stats['monthly_trends'] = array_values($months);
 
         $stats['recent_leads'] = $this->pdo->query('
             SELECT l.*, p.name AS product_name
@@ -481,5 +495,89 @@ final class AdminDataService
             ->execute([$safeName, $webPath, $mime, (int)$file['size'], trim($altText), $adminId]);
 
         return ['ok' => true, 'path' => $webPath];
+    }
+
+    public function getPipelineCounts(): array
+    {
+        $counts = array_fill_keys(array_keys(self::LEAD_STATUSES), 0);
+        if (!$this->pdo) {
+            return $counts;
+        }
+        foreach ($this->pdo->query('SELECT status, COUNT(*) AS cnt FROM leads GROUP BY status')->fetchAll() as $r) {
+            if (isset($counts[$r['status']])) {
+                $counts[$r['status']] = (int)$r['cnt'];
+            }
+        }
+        return $counts;
+    }
+
+    public function getTestimonials(): array
+    {
+        if (!$this->pdo) {
+            return [];
+        }
+        return $this->pdo->query('
+            SELECT t.*, p.name AS product_name
+            FROM testimonials t
+            LEFT JOIN products p ON p.id = t.product_id
+            ORDER BY t.id DESC
+        ')->fetchAll();
+    }
+
+    public function createTestimonial(array $data): void
+    {
+        if (!$this->pdo) {
+            return;
+        }
+        $name = trim((string)($data['client_name'] ?? ''));
+        $company = trim((string)($data['company_name'] ?? ''));
+        $quote = trim((string)($data['quote'] ?? ''));
+        if ($name === '' || $company === '' || $quote === '') {
+            return;
+        }
+        $pid = !empty($data['product_id']) ? (int)$data['product_id'] : null;
+        $this->pdo->prepare('INSERT INTO testimonials (client_name, company_name, role_title, quote, product_id, is_published) VALUES (?, ?, ?, ?, ?, ?)')
+            ->execute([$name, $company, trim((string)($data['role_title'] ?? '')), $quote, $pid, !empty($data['is_published']) ? 1 : 0]);
+    }
+
+    public function deleteTestimonial(int $id): void
+    {
+        if (!$this->pdo) {
+            return;
+        }
+        $this->pdo->prepare('DELETE FROM testimonials WHERE id = ?')->execute([$id]);
+    }
+
+    public function toggleBlogStatus(int $id): void
+    {
+        if (!$this->pdo) {
+            return;
+        }
+        $stmt = $this->pdo->prepare('SELECT status FROM blog_posts WHERE id = ? LIMIT 1');
+        $stmt->execute([$id]);
+        $cur = (string)$stmt->fetchColumn();
+        $next = ($cur === 'published') ? 'draft' : 'published';
+        $this->pdo->prepare('UPDATE blog_posts SET status = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')->execute([$next, $id]);
+    }
+
+    public function deleteBlogPost(int $id): void
+    {
+        if (!$this->pdo) {
+            return;
+        }
+        $this->pdo->prepare('DELETE FROM blog_posts WHERE id = ?')->execute([$id]);
+    }
+
+    public function toggleAdminUserActive(int $id, int $currentAdminId): bool
+    {
+        if (!$this->pdo || $id === $currentAdminId) {
+            return false;
+        }
+        $stmt = $this->pdo->prepare('SELECT is_active FROM admin_users WHERE id = ? LIMIT 1');
+        $stmt->execute([$id]);
+        $cur = (int)$stmt->fetchColumn();
+        $next = $cur ? 0 : 1;
+        $this->pdo->prepare('UPDATE admin_users SET is_active = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')->execute([$next, $id]);
+        return true;
     }
 }

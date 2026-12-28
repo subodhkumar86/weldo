@@ -14,6 +14,11 @@ $convRate = $total > 0 ? round(($won / $total) * 100, 1) : 0.0;
   <div class="adm-card"><div class="kpi-label">Official Products</div><div class="kpi-value">4</div></div>
 </div>
 
+<div class="adm-card" style="margin-bottom:24px;">
+  <h2 style="margin:0 0 14px;font-size:1.05rem;">Monthly Lead Trends (Last 6 Months)</h2>
+  <div style="position:relative;height:220px;"><canvas id="monthlyTrendChart"></canvas></div>
+</div>
+
 <div class="adm-grid-2" style="margin-bottom:24px;">
   <div class="adm-card">
     <h2 style="margin:0 0 14px;font-size:1.05rem;">Lead Pipeline Distribution</h2>
@@ -78,6 +83,29 @@ $convRate = $total > 0 ? round(($won / $total) * 100, 1) : 0.0;
 <script>
 (function() {
   if (typeof Chart === 'undefined') return;
+  const trendLabels = <?= json_encode(array_column($stats['monthly_trends'] ?? [], 'label')) ?>;
+  const trendData = <?= json_encode(array_column($stats['monthly_trends'] ?? [], 'count')) ?>;
+  const trendEl = document.getElementById('monthlyTrendChart');
+  if (trendEl) {
+    new Chart(trendEl, {
+      type: 'line',
+      data: {
+        labels: trendLabels,
+        datasets: [{
+          label: 'Monthly Enquiries',
+          data: trendData,
+          borderColor: '#1D4ED8',
+          backgroundColor: 'rgba(29, 78, 216, 0.12)',
+          fill: true,
+          tension: 0.35,
+          pointRadius: 4,
+          pointBackgroundColor: '#1D4ED8'
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+  }
+
   const statusLabels = <?= json_encode(array_values(App\Services\AdminDataService::LEAD_STATUSES)) ?>;
   const statusData = <?= json_encode(array_values($stats['status_counts'])) ?>;
   new Chart(document.getElementById('pipelineChart'), {

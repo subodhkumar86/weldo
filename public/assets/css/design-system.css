@@ -478,19 +478,192 @@ img { max-width: 100%; display: block; }
 }
 
 .app-nav-pill {
-  padding: 7px 10px;
-  border-radius: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
   font-size: 0.75rem;
   color: #94A3B8;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: all 0.16s ease;
+}
+
+.app-nav-pill:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
 }
 
 .app-nav-pill.active {
-  background: rgba(37, 99, 235, 0.22);
+  background: rgba(37, 99, 235, 0.26);
+  border-color: rgba(56, 189, 248, 0.32);
   color: #FFFFFF;
   font-weight: 600;
+}
+
+.hero-ws-panel { display: none; flex-direction: column; gap: 12px; }
+.hero-ws-panel.active { display: flex; }
+
+/* Rich Workspace Showcase Mockup Components */
+.ws-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.ws-col {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.ws-col-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94A3B8;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ws-card {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 9px;
+  padding: 10px;
+  margin-bottom: 8px;
+  font-size: 0.78rem;
+}
+.ws-card:last-child { margin-bottom: 0; }
+.ws-card strong { display: block; color: #FFFFFF; margin-bottom: 3px; }
+.ws-card span { color: #94A3B8; font-size: 0.72rem; }
+
+.ws-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.ws-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0EA5E9 0%, #2563EB 100%);
+}
+
+/* Interactive 50/50 Plan Estimator Card */
+.estimator-shell {
+  background: linear-gradient(135deg, #F8FAFF 0%, #FFFFFF 100%);
+  border: 1px solid #BFDBFE;
+  border-radius: 22px;
+  padding: 28px;
+  margin-bottom: 44px;
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.est-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.est-choice {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-med);
+  background: #FFFFFF;
+  color: var(--ink-700);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.16s ease;
+}
+
+.est-choice:hover { border-color: var(--blue-600); color: var(--blue-700); }
+.est-choice.active {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.22);
+}
+
+.est-summary-box {
+  background: var(--navy-950);
+  color: #E2E8F0;
+  border-radius: 18px;
+  padding: 24px;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.est-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  font-size: 0.86rem;
+}
+
+.est-summary-row:last-of-type { border-bottom: 0; }
+
+@media (max-width: 960px) {
+  .estimator-shell { grid-template-columns: 1fr; padding: 20px; }
+}
+
+/* Pricing 50/50 Split Pill & Filter Tabs */
+.split-pay-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: #1E40AF;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 9px;
+  padding: 7px 11px;
+  margin: 8px 0 12px;
+}
+
+.jump-pill.active {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #FFFFFF;
+}
+
+/* Subtle Scroll Reveal (progressive enhancement) */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+}
+.js-ready .reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-ready .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 .app-workspace {
@@ -694,11 +867,11 @@ img { max-width: 100%; display: block; }
 }
 
 .jump-pill {
-  padding: 8px 16px;
+  padding: 7px 13px;
   border-radius: 999px;
   border: 1px solid var(--border-light);
   background: var(--bg-subtle);
-  font-size: 0.84rem;
+  font-size: 0.81rem;
   font-weight: 600;
   color: var(--ink-700);
   white-space: nowrap;
@@ -923,6 +1096,29 @@ img { max-width: 100%; display: block; }
 .floating-cta.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 .floating-cta:hover { background: var(--navy-900); }
 
+/* Quick Demo Modal */
+.weldo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(5, 11, 24, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.weldo-modal-backdrop[hidden] { display: none; }
+.weldo-modal-card {
+  width: 100%;
+  max-width: 560px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-light);
+}
+
 /* Dashboard frame compatibility for product pages */
 .dashboard-frame {
   background: #0B1222;
@@ -983,7 +1179,7 @@ img { max-width: 100%; display: block; }
   .header-actions .btn-primary { padding: 7px 11px; font-size: 0.8rem; }
   .mobile-menu-btn { padding: 7px 10px; font-size: 0.82rem; }
   .hero-light { padding: 44px 0 56px; }
-  .hero-grid, .grid-4, .grid-3, .grid-2, .workflow-track, .form-grid, .footer-grid, .mock-kpi-row, .hero-checks {
+  .hero-grid, .grid-4, .grid-3, .grid-2, .workflow-track, .form-grid, .footer-grid, .mock-kpi-row, .hero-checks, .ws-kanban {
     grid-template-columns: 1fr;
   }
   .app-body { grid-template-columns: 1fr; }
@@ -991,4 +1187,12 @@ img { max-width: 100%; display: block; }
   .header-actions .btn-ghost,
   .header-actions .btn-outline { display: none; }
   .promo-banner { padding: 24px 20px; }
+}
+
+@media print {
+  .top-ribbon, .site-header, .pricing-jumpbar, .floating-cta, .weldo-modal-backdrop, .site-footer, #enquiry, .estimator-shell {
+    display: none !important;
+  }
+  body { background: #FFFFFF; color: #000000; }
+  .card, .table-wrap { box-shadow: none !important; break-inside: avoid; }
 }

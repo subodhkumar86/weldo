@@ -65,6 +65,17 @@ function product_icon(string $slug, string $color = '#1D4ED8'): string
     return $icons[$slug] ?? $icons['billing-account-crm'];
 }
 
+function industry_icon(string $slug): string
+{
+    $icons = [
+        'retail-and-trading' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+        'manufacturing' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+        'distribution-and-wholesale' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+        'service-businesses' => '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    ];
+    return $icons[$slug] ?? $icons['retail-and-trading'];
+}
+
 // Shared public view context
 $shared = static function (array $extra = []) use ($config, $siteData): array {
     return array_merge([
@@ -94,6 +105,7 @@ $router->get('/', static function () use ($view, $siteData, $shared, $config): v
         'metaDescription' => '100% cloud-based Billing & Account CRM, Business CRM, Inventory & Manufacturing ERP, and HRMS & Workforce Management. Annual INR plans with zero installation charges.',
         'activeNav' => 'home',
         'faqs' => $siteData->getFaqs(),
+        'testimonials' => $siteData->getPublishedTestimonials(),
         'jsonLd' => $orgSchema,
     ]));
 });
@@ -147,7 +159,7 @@ $router->get('/pricing', static function () use ($view, $shared): void {
 });
 
 $router->get('/solutions', static function () use ($view, $shared): void {
-    $view->render('public/products-index', $shared([
+    $view->render('public/solutions', $shared([
         'pageTitle' => 'Business Software Solutions | WELDO',
         'metaDescription' => 'Cloud solutions for billing, customer relationships, inventory & manufacturing, and workforce management.',
         'activeNav' => 'solutions',
@@ -492,6 +504,7 @@ $router->get('/admin/leads', static function () use ($view, $adminAuth, $adminDa
         'adminNav' => 'leads',
         'adminUser' => $user,
         'filters' => $filters,
+        'pipelineCounts' => $adminData->getPipelineCounts(),
         'leads' => $adminData->getLeads($filters),
     ], 'layouts/admin');
 });
@@ -632,6 +645,28 @@ $router->post('/admin/blog/create', static function () use ($adminAuth, $adminDa
     exit;
 });
 
+$router->post('/admin/blog/toggle', static function () use ($adminAuth, $adminData, $verifyAdminCsrf): void {
+    $user = $adminAuth->requireAuth('blog.manage');
+    $verifyAdminCsrf('/admin/blog');
+    $pid = (int)($_POST['post_id'] ?? 0);
+    $adminData->toggleBlogStatus($pid);
+    $adminAuth->logAudit((int)$user['id'], 'blog_status_toggled', 'blog_post', (string)$pid, 'Toggled publish status for article #' . $pid);
+    $_SESSION['admin_flash'] = ['message' => 'Article publication status updated.'];
+    header('Location: /admin/blog');
+    exit;
+});
+
+$router->post('/admin/blog/delete', static function () use ($adminAuth, $adminData, $verifyAdminCsrf): void {
+    $user = $adminAuth->requireAuth('blog.manage');
+    $verifyAdminCsrf('/admin/blog');
+    $pid = (int)($_POST['post_id'] ?? 0);
+    $adminData->deleteBlogPost($pid);
+    $adminAuth->logAudit((int)$user['id'], 'blog_deleted', 'blog_post', (string)$pid, 'Deleted article #' . $pid);
+    $_SESSION['admin_flash'] = ['message' => 'Article removed.'];
+    header('Location: /admin/blog');
+    exit;
+});
+
 $router->get('/admin/users', static function () use ($view, $adminAuth, $adminData): void {
     $user = $adminAuth->requireAuth('users.manage');
     $view->render('admin/users', [
@@ -653,6 +688,20 @@ $router->post('/admin/users/create', static function () use ($adminAuth, $adminD
         $_SESSION['admin_flash'] = ['message' => 'Admin user created successfully.'];
     } else {
         $_SESSION['admin_flash'] = ['error' => $res['error'] ?? 'Could not create user.'];
+    }
+    header('Location: /admin/users');
+    exit;
+});
+
+$router->post('/admin/users/toggle', static function () use ($adminAuth, $adminData, $verifyAdminCsrf): void {
+    $user = $adminAuth->requireAuth('users.manage');
+    $verifyAdminCsrf('/admin/users');
+    $uid = (int)($_POST['user_id'] ?? 0);
+    if ($adminData->toggleAdminUserActive($uid, (int)$user['id'])) {
+        $adminAuth->logAudit((int)$user['id'], 'admin_user_toggled', 'admin_user', (string)$uid, 'Toggled active status for user #' . $uid);
+        $_SESSION['admin_flash'] = ['message' => 'Admin user status updated.'];
+    } else {
+        $_SESSION['admin_flash'] = ['error' => 'Cannot disable your own active session.'];
     }
     header('Location: /admin/users');
     exit;
@@ -762,6 +811,39 @@ $router->post('/admin/media/upload', static function () use ($adminAuth, $adminD
         $_SESSION['admin_flash'] = ['error' => $res['error'] ?? 'Upload failed.'];
     }
     header('Location: /admin/media');
+    exit;
+});
+
+$router->get('/admin/testimonials', static function () use ($view, $adminAuth, $adminData): void {
+    $user = $adminAuth->requireAuth('cms.manage');
+    $view->render('admin/testimonials', [
+        'pageTitle' => 'Testimonials CMS — WELDO Admin',
+        'pageHeading' => 'Verified Testimonials Manager',
+        'adminNav' => 'testimonials',
+        'adminUser' => $user,
+        'products' => $adminData->getAllProductsWithPlans(),
+        'testimonials' => $adminData->getTestimonials(),
+    ], 'layouts/admin');
+});
+
+$router->post('/admin/testimonials/create', static function () use ($adminAuth, $adminData, $verifyAdminCsrf): void {
+    $user = $adminAuth->requireAuth('cms.manage');
+    $verifyAdminCsrf('/admin/testimonials');
+    $adminData->createTestimonial($_POST);
+    $adminAuth->logAudit((int)$user['id'], 'testimonial_created', 'testimonial', null, 'Added testimonial from ' . (string)($_POST['company_name'] ?? ''));
+    $_SESSION['admin_flash'] = ['message' => 'Testimonial saved.'];
+    header('Location: /admin/testimonials');
+    exit;
+});
+
+$router->post('/admin/testimonials/delete', static function () use ($adminAuth, $adminData, $verifyAdminCsrf): void {
+    $user = $adminAuth->requireAuth('cms.manage');
+    $verifyAdminCsrf('/admin/testimonials');
+    $tid = (int)($_POST['testimonial_id'] ?? 0);
+    $adminData->deleteTestimonial($tid);
+    $adminAuth->logAudit((int)$user['id'], 'testimonial_deleted', 'testimonial', (string)$tid, 'Deleted testimonial #' . $tid);
+    $_SESSION['admin_flash'] = ['message' => 'Testimonial removed.'];
+    header('Location: /admin/testimonials');
     exit;
 });
 

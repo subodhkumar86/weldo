@@ -23,21 +23,33 @@ $isPromoEligible = !empty($promotion) && in_array((int)$product['id'], $promoIds
       <?php endif; ?>
     </div>
 
-    <div class="dashboard-frame">
-      <div class="dashboard-topbar">
-        <div class="dots"><span></span><span></span><span></span></div>
-        <span><?= e($product['ui_preview']['header'] ?? $product['name']) ?></span>
+    <div class="app-window">
+      <div class="app-chrome">
+        <div class="chrome-dots"><span></span><span></span><span></span></div>
+        <span class="app-url-pill"><?= e($product['ui_preview']['header'] ?? $product['name']) ?></span>
+        <span style="color:#34D399;font-weight:700;">&bull; 100% Cloud</span>
       </div>
-      <div style="display:grid;gap:12px;">
-        <?php foreach ($product['ui_preview']['metrics'] ?? [] as $m): ?>
-          <div class="suite-tile">
-            <div class="tile-cat">Verified Platform Attribute</div>
-            <h3 style="margin:4px 0 0;"><?= e($m) ?></h3>
-          </div>
-        <?php endforeach; ?>
-        <div class="dashboard-bar-row">
-          <span>Annual Cloud Plans: <?= inr($product['plans'][0]['price']) ?> – <?= inr($product['plans'][2]['price']) ?>/year</span>
-          <span style="color:#7DD3FC;">No Installation Fee</span>
+      <div style="padding:20px;display:grid;gap:12px;">
+        <div class="mock-kpi-row">
+          <?php foreach ($product['plans'] as $pl): ?>
+            <div class="mock-kpi">
+              <small><?= e($pl['name']) ?></small>
+              <strong><?= inr($pl['price']) ?><span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong>
+              <span class="tag-up">Annual Cloud</span>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <div class="mock-rows">
+          <?php foreach ($product['ui_preview']['metrics'] ?? [] as $m): ?>
+            <div class="mock-row">
+              <span><strong><?= e($m) ?></strong></span>
+              <span class="pill-green">Included</span>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <div class="dashboard-bar-row" style="margin-top:2px;">
+          <span>50% before / 50% after installation &middot; ~2-day setup</span>
+          <span style="color:#7DD3FC;font-weight:700;white-space:nowrap;">No Setup Fee</span>
         </div>
       </div>
     </div>
@@ -123,6 +135,11 @@ $isPromoEligible = !empty($promotion) && in_array((int)$product['id'], $promoIds
         <div class="card <?= !empty($plan['highlighted']) ? 'card-highlighted' : '' ?>">
           <h3 style="margin:0;font-size:1.2rem;"><?= e($plan['name']) ?></h3>
           <div class="price-figure"><?= inr($plan['price']) ?> <span>/ year</span></div>
+          <?php $halfPrice = (float)$plan['price'] / 2; ?>
+          <div class="split-pay-pill">
+            <span>50/50 Plan:</span>
+            <span><?= inr($halfPrice) ?> before &middot; <?= inr($halfPrice) ?> after</span>
+          </div>
           <p style="margin:8px 0 14px;color:var(--text-secondary);font-size:0.92rem;flex:1;"><?= e($plan['intended_for']) ?></p>
           <div style="font-size:0.84rem;background:var(--surface-1);padding:10px 12px;border-radius:8px;margin-bottom:16px;color:var(--text-muted);">
             <strong>User Limit:</strong> <?= e(str_replace(['(CMS editable)', '(CMS Editable)', ' / CMS Editable'], '', $plan['user_limit'])) ?>

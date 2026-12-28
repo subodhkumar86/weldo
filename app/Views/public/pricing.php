@@ -9,17 +9,21 @@ $promoIds = $promotion['applicable_product_ids'] ?? [];
     <p class="hero-sub" style="max-width:740px;margin-bottom:0;">
       100% cloud-based software with zero separate installation charges, approximately 2-day onboarding (subject to confirmation), and a flexible 50% before / 50% after installation payment plan.
     </p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px;">
+      <a href="#enquiry-form-card" class="btn btn-primary">Request Subscription Proposal &rarr;</a>
+      <button type="button" class="btn btn-outline" onclick="window.print()">Print / Save Pricing Sheet (PDF)</button>
+    </div>
   </div>
 </section>
 
-<!-- Sticky Product Jump Bar -->
+<!-- Sticky Product Filter & Jump Bar -->
 <div class="pricing-jumpbar">
-  <div class="container jump-pills">
-    <span style="font-size:0.78rem;font-weight:700;color:var(--ink-500);text-transform:uppercase;letter-spacing:0.06em;margin-right:6px;white-space:nowrap;">Jump to Product:</span>
+  <div class="container jump-pills" role="tablist" aria-label="Filter pricing by official product">
+    <button type="button" class="jump-pill active" data-pricing-filter="all" style="cursor:pointer;font-family:inherit;">All 4 Products</button>
     <?php foreach ($products as $p): ?>
-      <a href="#<?= e($p['slug']) ?>" class="jump-pill"><?= e($p['name']) ?></a>
+      <button type="button" class="jump-pill" data-pricing-filter="<?= e($p['slug']) ?>" style="cursor:pointer;font-family:inherit;"><?= e($p['name']) ?></button>
     <?php endforeach; ?>
-    <a href="#enquiry-form-card" class="jump-pill" style="background:var(--navy-900);color:#fff;border-color:var(--navy-900);margin-left:auto;">Subscription Enquiry &darr;</a>
+    <a href="#enquiry-form-card" class="jump-pill" style="background:var(--navy-900);color:#fff;border-color:var(--navy-900);margin-left:auto;">Enquire Now &darr;</a>
   </div>
 </div>
 
@@ -38,7 +42,7 @@ $promoIds = $promotion['applicable_product_ids'] ?? [];
 
     <!-- Editable 10% Selected-Product Promotional Banner -->
     <?php if (!empty($promotion)): ?>
-      <div class="promo-banner" style="margin-bottom:56px;">
+      <div class="promo-banner" style="margin-bottom:40px;">
         <div>
           <span class="promo-badge"><?= e($promotion['badge']) ?></span>
           <h2 style="margin:0 0 6px;font-size:1.4rem;color:#fff;"><?= e($promotion['title']) ?></h2>
@@ -51,10 +55,75 @@ $promoIds = $promotion['applicable_product_ids'] ?? [];
       </div>
     <?php endif; ?>
 
+    <!-- Interactive 50/50 Annual Subscription Estimator -->
+    <?php
+      $estPayload = [];
+      foreach ($products as $p) {
+          $tierMap = [];
+          foreach ($p['plans'] as $pl) {
+              $tierMap[$pl['tier']] = [
+                  'name' => $pl['name'],
+                  'price' => (float)$pl['price'],
+                  'intended_for' => $pl['intended_for'],
+              ];
+          }
+          $estPayload[] = [
+              'id' => (int)$p['id'],
+              'slug' => $p['slug'],
+              'name' => $p['name'],
+              'promo_eligible' => !empty($promotion) && in_array((int)$p['id'], $promoIds, true),
+              'plans' => $tierMap,
+          ];
+      }
+    ?>
+    <div class="estimator-shell" data-plan-estimator data-catalog='<?= e(json_encode($estPayload, JSON_UNESCAPED_UNICODE)) ?>'>
+      <div>
+        <span class="eyebrow">Interactive 50/50 Payment Estimator</span>
+        <h2 style="margin:0 0 6px;font-size:1.55rem;">Calculate Your Annual Plan &amp; Payment Milestones</h2>
+        <p style="margin:0 0 18px;font-size:0.92rem;color:var(--ink-500);">Pick an official WELDO product and tier to preview your exact annual subscription and 50% before / 50% after installation breakdown.</p>
+
+        <div style="margin-bottom:16px;">
+          <strong style="font-size:0.82rem;color:var(--ink-900);text-transform:uppercase;letter-spacing:0.05em;">1. Select Official Software</strong>
+          <div class="est-pill-group">
+            <?php foreach ($products as $i => $p): ?>
+              <button type="button" class="est-choice <?= $i === 0 ? 'active' : '' ?>" data-est-product="<?= (int)$p['id'] ?>"><?= e($p['name']) ?></button>
+            <?php endforeach; ?>
+          </div>
+        </div>
+
+        <div>
+          <strong style="font-size:0.82rem;color:var(--ink-900);text-transform:uppercase;letter-spacing:0.05em;">2. Select Subscription Tier</strong>
+          <div class="est-pill-group">
+            <button type="button" class="est-choice" data-est-tier="starter">Starter</button>
+            <button type="button" class="est-choice active" data-est-tier="professional">Professional (Most Chosen)</button>
+            <button type="button" class="est-choice" data-est-tier="enterprise">Enterprise</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="est-summary-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span style="font-size:0.76rem;color:#7DD3FC;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;" data-est-out-product>Billing &amp; Account CRM</span>
+          <span class="pill-blue" data-est-out-tier>Professional</span>
+        </div>
+        <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:800;color:#FFFFFF;margin:4px 0 12px;font-variant-numeric:tabular-nums;">
+          <span data-est-out-annual>₹9,000</span> <span style="font-size:0.88rem;color:#94A3B8;font-weight:500;">/ year</span>
+        </div>
+        <div class="est-summary-row"><span>50% Before Installation</span><strong style="color:#FFFFFF;" data-est-out-half1>₹4,500</strong></div>
+        <div class="est-summary-row"><span>50% After Installation</span><strong style="color:#FFFFFF;" data-est-out-half2>₹4,500</strong></div>
+        <div class="est-summary-row"><span>Installation Charges</span><strong style="color:#34D399;">₹0 (No Separate Fee)</strong></div>
+        <div class="est-summary-row"><span>Estimated Setup Time</span><strong style="color:#FFFFFF;">~2 Days</strong></div>
+        <div style="margin:12px 0 16px;padding:9px 12px;border-radius:10px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.25);font-size:0.8rem;color:#BAE6FD;" data-est-out-promo>
+          Selected Product: Eligible for 10% instant discount (confirm with sales).
+        </div>
+        <a href="#enquiry-form-card" class="btn btn-primary" style="width:100%;" data-est-apply>Proceed With This Plan &rarr;</a>
+      </div>
+    </div>
+
     <!-- 4 Distinct Product Pricing Sections -->
     <?php foreach ($products as $product): ?>
       <?php $isPromoEligible = !empty($promotion) && in_array((int)$product['id'], $promoIds, true); ?>
-      <div id="<?= e($product['slug']) ?>" style="margin-bottom:76px;scroll-margin-top:148px;">
+      <div id="<?= e($product['slug']) ?>" data-pricing-section="<?= e($product['slug']) ?>" style="margin-bottom:76px;scroll-margin-top:148px;">
         <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--border-light);">
           <div style="display:flex;align-items:flex-start;gap:16px;">
             <span class="icon-badge" style="width:52px;height:52px;background:<?= e($product['badge_bg']) ?>;"><?= product_icon($product['slug'], $product['accent']) ?></span>
@@ -81,6 +150,11 @@ $promoIds = $promotion['applicable_product_ids'] ?? [];
                 <?php endif; ?>
               </div>
               <div class="price-figure"><?= inr($plan['price']) ?> <span>/ year</span></div>
+              <?php $halfPrice = (float)$plan['price'] / 2; ?>
+              <div class="split-pay-pill">
+                <span>50/50 Plan:</span>
+                <span><?= inr($halfPrice) ?> before &middot; <?= inr($halfPrice) ?> after</span>
+              </div>
               <p style="margin:8px 0 18px;font-size:0.91rem;color:var(--ink-500);flex:1;"><?= e($plan['intended_for']) ?></p>
               <div style="font-size:0.83rem;color:var(--ink-700);padding:11px 13px;background:var(--bg-subtle);border:1px solid var(--border-light);border-radius:10px;margin-bottom:18px;">
                 <strong>User Limit:</strong> <?= e(trim(str_replace(['(CMS editable)', '(CMS Editable)', ' / CMS Editable'], '', $plan['user_limit']))) ?>

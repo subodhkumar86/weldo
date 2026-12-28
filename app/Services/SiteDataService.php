@@ -162,6 +162,25 @@ final class SiteDataService
         return $this->pdo->query('SELECT * FROM faqs WHERE is_published = 1 ORDER BY sort_order ASC')->fetchAll();
     }
 
+    public function getPublishedTestimonials(): array
+    {
+        if (!$this->pdo) {
+            return [];
+        }
+        try {
+            return $this->pdo->query('
+                SELECT t.*, p.name AS product_name
+                FROM testimonials t
+                LEFT JOIN products p ON p.id = t.product_id
+                WHERE t.is_published = 1
+                ORDER BY t.sort_order ASC, t.id DESC
+                LIMIT 6
+            ')->fetchAll();
+        } catch (\Throwable $e) {
+            return [];
+        }
+    }
+
     public function getBlogPosts(int $limit = 12): array
     {
         if (!$this->pdo) {

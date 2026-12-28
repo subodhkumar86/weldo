@@ -1,3 +1,15 @@
+<?php $activeStatus = (string)($filters['status'] ?? ''); ?>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+  <a href="/admin/leads" class="adm-btn <?= $activeStatus === '' ? 'adm-btn-primary' : 'adm-btn-outline' ?>">
+    All Leads (<?= array_sum($pipelineCounts ?? []) ?>)
+  </a>
+  <?php foreach (App\Services\AdminDataService::LEAD_STATUSES as $k => $label): ?>
+    <a href="/admin/leads?status=<?= e($k) ?>" class="adm-btn <?= $activeStatus === $k ? 'adm-btn-primary' : 'adm-btn-outline' ?>">
+      <?= e($label) ?> (<?= (int)($pipelineCounts[$k] ?? 0) ?>)
+    </a>
+  <?php endforeach; ?>
+</div>
+
 <div class="adm-card" style="margin-bottom:20px;">
   <form method="GET" action="/admin/leads" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
     <div class="adm-field" style="flex:1;min-width:220px;">

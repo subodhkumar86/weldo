@@ -40,7 +40,7 @@
   <h2 style="margin:0 0 12px;font-size:1.1rem;">Existing Articles</h2>
   <div class="adm-table-wrap">
     <table class="adm-table">
-      <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Slug</th></tr></thead>
+      <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Slug</th><th>Actions</th></tr></thead>
       <tbody>
         <?php foreach ($posts as $p): ?>
           <tr>
@@ -48,6 +48,18 @@
             <td><?= e($p['category_name']) ?></td>
             <td><span class="badge"><?= e(ucfirst($p['status'])) ?></span></td>
             <td><a href="/blog/<?= e($p['slug']) ?>" target="_blank" style="color:#1D4ED8;">/blog/<?= e($p['slug']) ?></a></td>
+            <td style="display:flex;gap:6px;">
+              <form method="POST" action="/admin/blog/toggle">
+                <input type="hidden" name="_weldo_csrf" value="<?= e(App\Core\Security::csrfToken()) ?>">
+                <input type="hidden" name="post_id" value="<?= (int)$p['id'] ?>">
+                <button type="submit" class="adm-btn adm-btn-outline"><?= $p['status'] === 'published' ? 'Unpublish' : 'Publish' ?></button>
+              </form>
+              <form method="POST" action="/admin/blog/delete" onsubmit="return confirm('Delete this article?');">
+                <input type="hidden" name="_weldo_csrf" value="<?= e(App\Core\Security::csrfToken()) ?>">
+                <input type="hidden" name="post_id" value="<?= (int)$p['id'] ?>">
+                <button type="submit" class="adm-btn adm-btn-outline">Delete</button>
+              </form>
+            </td>
           </tr>
         <?php endforeach; ?>
       </tbody>

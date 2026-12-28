@@ -24,15 +24,26 @@
   <h2 style="margin:0 0 12px;font-size:1.1rem;">Admin Accounts &amp; RBAC Roles</h2>
   <div class="adm-table-wrap">
     <table class="adm-table">
-      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last Login</th></tr></thead>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Last Login</th><th>Action</th></tr></thead>
       <tbody>
         <?php foreach ($users as $u): ?>
           <tr>
             <td><strong><?= e($u['full_name']) ?></strong></td>
             <td><?= e($u['email']) ?></td>
             <td><span class="badge"><?= e($u['role_name']) ?></span></td>
-            <td><?= !empty($u['is_active']) ? 'Active' : 'Disabled' ?></td>
+            <td><?= !empty($u['is_active']) ? '<span class="badge badge-won">Active</span>' : '<span class="badge badge-lost">Disabled</span>' ?></td>
             <td style="font-size:0.82rem;color:var(--adm-muted);"><?= e($u['last_login_at'] ?: 'Never') ?></td>
+            <td>
+              <?php if ((int)$u['id'] !== (int)($adminUser['id'] ?? 0)): ?>
+                <form method="POST" action="/admin/users/toggle">
+                  <input type="hidden" name="_weldo_csrf" value="<?= e(App\Core\Security::csrfToken()) ?>">
+                  <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
+                  <button type="submit" class="adm-btn adm-btn-outline"><?= !empty($u['is_active']) ? 'Disable' : 'Enable' ?></button>
+                </form>
+              <?php else: ?>
+                <span style="font-size:0.8rem;color:var(--adm-muted);">Current session</span>
+              <?php endif; ?>
+            </td>
           </tr>
         <?php endforeach; ?>
       </tbody>

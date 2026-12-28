@@ -21,14 +21,17 @@
 
     <div class="grid-2" style="margin-bottom:56px;">
       <?php foreach ($products as $p): ?>
-        <article class="card" data-product-card data-category="<?= e($p['category']) ?>" data-search-text="<?= e($p['name'] . ' ' . $p['tagline'] . ' ' . $p['category'] . ' ' . $p['summary']) ?>">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
-            <span style="font-size:0.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:<?= e($p['badge_bg']) ?>;color:<?= e($p['accent']) ?>;"><?= e($p['category']) ?></span>
-            <span style="font-weight:700;font-size:0.88rem;color:var(--weldo-navy-900);">From <?= inr($p['plans'][0]['price']) ?>/yr</span>
+        <article class="bento-card" data-product-card data-category="<?= e($p['category']) ?>" data-search-text="<?= e($p['name'] . ' ' . $p['tagline'] . ' ' . $p['category'] . ' ' . $p['summary']) ?>">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="icon-badge" style="background:<?= e($p['badge_bg']) ?>;"><?= product_icon($p['slug'], $p['accent']) ?></span>
+              <span style="font-size:0.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:<?= e($p['badge_bg']) ?>;color:<?= e($p['accent']) ?>;"><?= e($p['category']) ?></span>
+            </div>
+            <span style="font-weight:800;font-size:0.9rem;color:var(--navy-900);">From <?= inr($p['plans'][0]['price']) ?>/yr</span>
           </div>
-          <h2 style="margin:4px 0 6px;font-size:1.4rem;color:var(--weldo-navy-900);"><?= e($p['name']) ?></h2>
+          <h2 style="margin:4px 0 6px;font-size:1.42rem;"><?= e($p['name']) ?></h2>
           <p style="margin:0 0 10px;font-weight:600;color:<?= e($p['accent']) ?>;"><?= e($p['tagline']) ?></p>
-          <p style="margin:0 0 18px;color:var(--text-secondary);flex:1;"><?= e($p['summary']) ?></p>
+          <p style="margin:0 0 18px;color:var(--ink-500);flex:1;"><?= e($p['summary']) ?></p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <a href="/products/<?= e($p['slug']) ?>" class="btn btn-primary">Explore Product</a>
             <a href="/pricing#<?= e($p['slug']) ?>" class="btn btn-outline">View Pricing</a>

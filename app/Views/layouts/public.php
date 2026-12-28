@@ -149,8 +149,8 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <strong style="color:#fff;font-family:var(--font-display);font-size:1.35rem;letter-spacing:0.06em;">WELDO</strong>
-          <p style="margin:10px 0 16px;font-size:0.9rem;max-width:320px;color:#94A3B8;">
+          <img src="/assets/img/weldo-logo-white.svg" alt="WELDO" height="34" style="margin-bottom:12px;">
+          <p style="margin:0 0 16px;font-size:0.9rem;max-width:320px;color:#94A3B8;">
             Smart Software. Better Business. Integrated 100% cloud-based software solutions simplifying billing, customer relationships, inventory, manufacturing, and workforce management.
           </p>
           <div style="font-size:0.84rem;color:#94A3B8;line-height:1.7;">
@@ -210,8 +210,10 @@
       WhatsApp Sales
     </a>
   <?php else: ?>
-    <a href="/book-demo" class="floating-cta">Book Free Demo</a>
+    <button type="button" class="floating-cta" data-open-demo-modal>Book Free Demo</button>
   <?php endif; ?>
+
+  <?php require BASE_PATH . '/app/Views/partials/demo-modal.php'; ?>
 
   <script src="/assets/js/site.js" defer></script>
 </body>

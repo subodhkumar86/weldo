@@ -43,73 +43,110 @@ $miniWidgets = [
       </div>
     </div>
 
-    <!-- Layered Dark SaaS Application Window -->
-    <div class="app-window" aria-label="WELDO Cloud Software Workspace Preview">
+    <!-- Layered Interactive Dark SaaS Application Window -->
+    <div class="app-window" data-hero-app aria-label="WELDO Cloud Software Interactive Preview">
       <div class="app-chrome">
         <div class="chrome-dots"><span></span><span></span><span></span></div>
-        <span class="app-url-pill">panel.weldo.in &middot; Cloud Workspace</span>
+        <span class="app-url-pill">panel.weldo.in &middot; Interactive Preview</span>
         <span style="color:#34D399;font-weight:700;">&bull; Cloud Active</span>
       </div>
       <div class="app-body">
-        <div class="app-sidebar">
-          <div style="font-size:0.7rem;color:#64748B;font-weight:700;padding:4px 10px 8px;text-transform:uppercase;letter-spacing:0.06em;">Official Suite</div>
-          <div class="app-nav-pill active">Billing &amp; Accounts</div>
-          <div class="app-nav-pill">Business CRM</div>
-          <div class="app-nav-pill">Inventory &amp; ERP</div>
-          <div class="app-nav-pill">HRMS &amp; People</div>
+        <div class="app-sidebar" role="tablist" aria-label="Preview WELDO Software">
+          <div style="font-size:0.68rem;color:#64748B;font-weight:700;padding:4px 10px 6px;text-transform:uppercase;letter-spacing:0.06em;">Switch Product</div>
+          <button type="button" class="app-nav-pill active" data-hero-tab="billing" role="tab">Billing &amp; Accounts</button>
+          <button type="button" class="app-nav-pill" data-hero-tab="crm" role="tab">Business CRM</button>
+          <button type="button" class="app-nav-pill" data-hero-tab="inventory" role="tab">Inventory &amp; ERP</button>
+          <button type="button" class="app-nav-pill" data-hero-tab="hrms" role="tab">HRMS &amp; People</button>
           <div style="margin-top:auto;padding:10px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.22);border-radius:10px;font-size:0.7rem;color:#BAE6FD;">
             <strong style="display:block;color:#fff;margin-bottom:2px;">~2-Day Setup</strong>
             Zero installation fee
           </div>
         </div>
         <div class="app-workspace">
-          <div class="mock-kpi-row">
-            <div class="mock-kpi">
-              <small>Billing CRM</small>
-              <strong>₹5,000<span style="font-size:0.68rem;color:#94A3B8;font-weight:500;">/yr</span></strong>
-              <span class="tag-up">Starter Plan</span>
+          <!-- Hero Tab 1: Billing & Account CRM -->
+          <div class="hero-ws-panel active" data-hero-panel="billing">
+            <div class="mock-kpi-row">
+              <div class="mock-kpi"><small>Starter</small><strong>₹5,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">₹2,500 + ₹2,500</span></div>
+              <div class="mock-kpi"><small>Professional</small><strong>₹9,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">Most Chosen</span></div>
+              <div class="mock-kpi"><small>Enterprise</small><strong>₹15,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">Full Scale</span></div>
             </div>
-            <div class="mock-kpi">
-              <small>Business CRM</small>
-              <strong>₹6,000<span style="font-size:0.68rem;color:#94A3B8;font-weight:500;">/yr</span></strong>
-              <span class="tag-up">Starter Plan</span>
+            <div class="mock-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;">
+                <strong style="color:#fff;">Billing &amp; Account CRM — Cloud Ledger</strong>
+                <span class="pill-green">100% Cloud</span>
+              </div>
+              <div class="mock-bars" aria-hidden="true">
+                <span style="height:44%;"></span><span style="height:60%;"></span><span style="height:52%;"></span><span style="height:74%;"></span><span style="height:68%;"></span><span style="height:88%;"></span><span style="height:96%;"></span>
+              </div>
             </div>
-            <div class="mock-kpi">
-              <small>Inventory ERP</small>
-              <strong>₹10,000<span style="font-size:0.68rem;color:#94A3B8;font-weight:500;">/yr</span></strong>
-              <span class="tag-up">Starter Plan</span>
-            </div>
-          </div>
-
-          <div class="mock-panel">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;">
-              <strong style="color:#fff;">Operational Overview</strong>
-              <span class="pill-blue">100% Cloud-Based</span>
-            </div>
-            <div class="mock-bars" aria-hidden="true">
-              <span style="height:42%;"></span>
-              <span style="height:58%;"></span>
-              <span style="height:50%;"></span>
-              <span style="height:72%;"></span>
-              <span style="height:64%;"></span>
-              <span style="height:86%;"></span>
-              <span style="height:95%;"></span>
+            <div class="mock-rows">
+              <div class="mock-row"><span><strong>Customer Billing</strong> &middot; Centralized Records</span><span class="pill-green">Organized</span></div>
+              <div class="mock-row"><span><strong>Account History</strong> &middot; Anytime Cloud Access</span><span class="pill-blue">Synced</span></div>
             </div>
           </div>
 
-          <div class="mock-rows">
-            <div class="mock-row">
-              <span><strong>Billing &amp; Account CRM</strong> &middot; Accounts Organized</span>
-              <span class="pill-green">Active</span>
+          <!-- Hero Tab 2: Business CRM -->
+          <div class="hero-ws-panel" data-hero-panel="crm">
+            <div class="mock-kpi-row">
+              <div class="mock-kpi"><small>Starter</small><strong>₹6,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">₹3,000 + ₹3,000</span></div>
+              <div class="mock-kpi"><small>Professional</small><strong>₹10,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">Most Chosen</span></div>
+              <div class="mock-kpi"><small>Enterprise</small><strong>₹17,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">Multi-Team</span></div>
             </div>
-            <div class="mock-row">
-              <span><strong>HRMS &amp; Workforce</strong> &middot; Starts ₹5,000/yr</span>
-              <span class="pill-blue">Cloud Ready</span>
+            <div class="mock-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;margin-bottom:8px;">
+                <strong style="color:#fff;">Business CRM — Relationship Stages</strong>
+                <span class="pill-blue">Team Aligned</span>
+              </div>
+              <div class="mock-rows" style="margin-top:0;">
+                <div class="mock-row"><span><strong>Enquiry Captured</strong> &middot; Assigned to Sales</span><span class="pill-blue">Stage 1</span></div>
+                <div class="mock-row"><span><strong>Follow-Up Scheduled</strong> &middot; Relationship Active</span><span class="pill-green">Stage 2</span></div>
+                <div class="mock-row"><span><strong>Long-Term Client</strong> &middot; Account Retained</span><span class="pill-green">Stage 3</span></div>
+              </div>
             </div>
           </div>
 
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;padding-top:4px;">
-            <span style="color:#94A3B8;">Flexible 50% before / 50% after payment</span>
+          <!-- Hero Tab 3: Inventory & Manufacturing ERP -->
+          <div class="hero-ws-panel" data-hero-panel="inventory">
+            <div class="mock-kpi-row">
+              <div class="mock-kpi"><small>Starter</small><strong>₹10,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">₹5,000 + ₹5,000</span></div>
+              <div class="mock-kpi"><small>Professional</small><strong>₹18,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">Most Chosen</span></div>
+              <div class="mock-kpi"><small>Enterprise</small><strong>₹30,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">Enterprise ERP</span></div>
+            </div>
+            <div class="mock-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;margin-bottom:10px;">
+                <strong style="color:#fff;">Inventory &amp; Manufacturing Visibility</strong>
+                <span class="pill-green">Tracked</span>
+              </div>
+              <div style="display:grid;gap:10px;font-size:0.74rem;">
+                <div><div style="display:flex;justify-content:space-between;"><span>Raw Materials Visibility</span><span style="color:#7DD3FC;">Structured</span></div><div class="ws-progress-track"><div class="ws-progress-fill" style="width:86%;"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;"><span>Manufacturing Coordination</span><span style="color:#34D399;">Aligned</span></div><div class="ws-progress-track"><div class="ws-progress-fill" style="width:74%;"></div></div></div>
+                <div><div style="display:flex;justify-content:space-between;"><span>Finished Stock Control</span><span style="color:#7DD3FC;">Cloud Ready</span></div><div class="ws-progress-track"><div class="ws-progress-fill" style="width:92%;"></div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Tab 4: HRMS & Workforce Management -->
+          <div class="hero-ws-panel" data-hero-panel="hrms">
+            <div class="mock-kpi-row">
+              <div class="mock-kpi"><small>Starter</small><strong>₹5,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">₹2,500 + ₹2,500</span></div>
+              <div class="mock-kpi"><small>Professional</small><strong>₹10,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">Most Chosen</span></div>
+              <div class="mock-kpi"><small>Enterprise</small><strong>₹17,000<span style="font-size:0.66rem;color:#94A3B8;">/yr</span></strong><span class="tag-up">Full Workforce</span></div>
+            </div>
+            <div class="mock-panel">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;margin-bottom:8px;">
+                <strong style="color:#fff;">HRMS &amp; Workforce Hub</strong>
+                <span class="pill-blue">People First</span>
+              </div>
+              <div class="mock-rows" style="margin-top:0;">
+                <div class="mock-row"><span><strong>Employee Directory</strong> &middot; Unified Cloud Profiles</span><span class="pill-green">Organized</span></div>
+                <div class="mock-row"><span><strong>Department Coordination</strong> &middot; Daily Clarity</span><span class="pill-blue">Active</span></div>
+                <div class="mock-row"><span><strong>Workforce Productivity</strong> &middot; Reduced Admin Load</span><span class="pill-green">Streamlined</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;padding-top:4px;border-top:1px solid rgba(148,163,184,0.12);">
+            <span style="color:#94A3B8;">Click products on the left to preview plans</span>
             <a href="/pricing" style="color:#38BDF8;font-weight:700;white-space:nowrap;flex-shrink:0;">Compare Plans &rarr;</a>
           </div>
         </div>
@@ -244,15 +281,54 @@ $miniWidgets = [
             <span style="color:#7DD3FC;font-weight:600;">Annual Plans from <?= inr($p['plans'][0]['price']) ?>/yr</span>
           </div>
           <div style="padding:26px;">
-            <div class="grid-3">
-              <?php foreach (array_slice($p['capabilities'] ?? [], 0, 3) as $cap): ?>
-                <div class="suite-tile">
-                  <div class="tile-cat"><?= e($p['category']) ?></div>
-                  <h3><?= e($cap['title']) ?></h3>
-                  <p style="margin:6px 0 0;font-size:0.84rem;color:#CBD5E1;"><?= e($cap['detail']) ?></p>
+            <?php if ($p['slug'] === 'business-crm'): ?>
+              <div class="ws-kanban">
+                <div class="ws-col">
+                  <div class="ws-col-title"><span>New Enquiries</span><span class="pill-blue">Active</span></div>
+                  <div class="ws-card"><strong>Inbound B2B Enquiry</strong><span>Assigned to relationship owner</span></div>
+                  <div class="ws-card"><strong>Product Demo Request</strong><span>Follow-up reminder set</span></div>
                 </div>
-              <?php endforeach; ?>
-            </div>
+                <div class="ws-col">
+                  <div class="ws-col-title"><span>Active Follow-Ups</span><span class="pill-blue">In Progress</span></div>
+                  <div class="ws-card"><strong>Requirement Discussion</strong><span>Notes &amp; history centralized</span></div>
+                  <div class="ws-card"><strong>Proposal Coordination</strong><span>Team visibility aligned</span></div>
+                </div>
+                <div class="ws-col">
+                  <div class="ws-col-title"><span>Client Relationships</span><span class="pill-green">Retained</span></div>
+                  <div class="ws-card"><strong>Active Account Directory</strong><span>Full interaction timeline</span></div>
+                  <div class="ws-card"><strong>Repeat Business Growth</strong><span>Consistent client care</span></div>
+                </div>
+              </div>
+            <?php elseif ($p['slug'] === 'inventory-manufacturing-erp'): ?>
+              <div class="grid-2" style="gap:16px;">
+                <div class="mock-panel">
+                  <strong style="color:#fff;font-size:0.86rem;">Stock &amp; Material Visibility</strong>
+                  <div style="display:grid;gap:12px;margin-top:14px;font-size:0.8rem;">
+                    <div><div style="display:flex;justify-content:space-between;"><span>Raw Material Tracking</span><span style="color:#7DD3FC;">Centralized</span></div><div class="ws-progress-track"><div class="ws-progress-fill" style="width:88%;"></div></div></div>
+                    <div><div style="display:flex;justify-content:space-between;"><span>Work-in-Progress Coordination</span><span style="color:#34D399;">Structured</span></div><div class="ws-progress-track"><div class="ws-progress-fill" style="width:76%;"></div></div></div>
+                    <div><div style="display:flex;justify-content:space-between;"><span>Finished Goods Readiness</span><span style="color:#7DD3FC;">Monitored</span></div><div class="ws-progress-track"><div class="ws-progress-fill" style="width:94%;"></div></div></div>
+                  </div>
+                </div>
+                <div class="mock-panel">
+                  <strong style="color:#fff;font-size:0.86rem;">Operational Highlights</strong>
+                  <div class="mock-rows" style="margin-top:12px;">
+                    <?php foreach (array_slice($p['capabilities'] ?? [], 0, 3) as $cap): ?>
+                      <div class="mock-row"><span><strong><?= e($cap['title']) ?></strong></span><span class="pill-green">Cloud ERP</span></div>
+                    <?php endforeach; ?>
+                  </div>
+                </div>
+              </div>
+            <?php else: ?>
+              <div class="grid-3">
+                <?php foreach (array_slice($p['capabilities'] ?? [], 0, 3) as $cap): ?>
+                  <div class="suite-tile">
+                    <div class="tile-cat"><?= e($p['category']) ?></div>
+                    <h3><?= e($cap['title']) ?></h3>
+                    <p style="margin:6px 0 0;font-size:0.84rem;color:#CBD5E1;"><?= e($cap['detail']) ?></p>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+            <?php endif; ?>
             <div class="dashboard-bar-row" style="margin-top:18px;">
               <span><strong><?= e($p['name']) ?>:</strong> <?= e($p['tagline']) ?></span>
               <a href="/products/<?= e($p['slug']) ?>" style="color:#38BDF8;font-weight:700;white-space:nowrap;flex-shrink:0;">Explore Full Details &rarr;</a>
@@ -295,6 +371,7 @@ $miniWidgets = [
     <div class="grid-4" style="margin-bottom:44px;">
       <?php foreach ($industries as $ind): ?>
         <article class="card">
+          <span class="icon-badge" style="background:var(--blue-50);margin-bottom:14px;"><?= industry_icon($ind['slug']) ?></span>
           <h3 style="margin:0 0 8px;font-size:1.1rem;"><?= e($ind['name']) ?></h3>
           <p style="margin:0 0 18px;font-size:0.89rem;color:var(--ink-500);flex:1;"><?= e($ind['summary']) ?></p>
           <a href="/industries/<?= e($ind['slug']) ?>" style="font-weight:700;font-size:0.88rem;color:var(--blue-700);">Explore Industry &rarr;</a>
@@ -369,6 +446,29 @@ $miniWidgets = [
     </div>
   </div>
 </section>
+
+<!-- SECTION 6C: VERIFIED TESTIMONIALS (DISPLAYED WHEN PUBLISHED IN ADMIN CMS) -->
+<?php if (!empty($testimonials)): ?>
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Customer Stories</span>
+      <h2>Trusted by Growing Businesses</h2>
+    </div>
+    <div class="grid-3">
+      <?php foreach ($testimonials as $t): ?>
+        <article class="card">
+          <p style="margin:0 0 18px;color:var(--ink-700);font-size:0.95rem;flex:1;">&ldquo;<?= e($t['quote']) ?>&rdquo;</p>
+          <div style="padding-top:12px;border-top:1px solid var(--border-light);">
+            <strong style="display:block;font-size:0.92rem;"><?= e($t['client_name']) ?></strong>
+            <span style="font-size:0.82rem;color:var(--ink-500);"><?= e(trim(($t['role_title'] ? $t['role_title'] . ', ' : '') . $t['company_name'])) ?></span>
+          </div>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
 
 <!-- SECTION 7: FAQ ACCORDION -->
 <section id="faq" class="section">
