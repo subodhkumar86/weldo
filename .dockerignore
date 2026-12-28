@@ -1,0 +1,6 @@
+storage/weldo_local.sqlite
+storage/logs/*
+storage/cache/*
+config/config.php
+.git
+.DS_Store

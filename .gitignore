@@ -1,0 +1,7 @@
+storage/weldo_local.sqlite
+storage/logs/*
+storage/cache/*
+storage/backups/*
+config/config.php
+.DS_Store
+Thumbs.db
