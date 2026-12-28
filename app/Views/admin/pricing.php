@@ -68,7 +68,7 @@
 <?php foreach ($products as $p): ?>
   <div class="adm-card" style="margin-bottom:24px;">
     <h2 style="margin:0 0 14px;font-size:1.15rem;color:#0A1628;"><?= e($p['name']) ?> — Annual Cloud Plans (INR)</h2>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;">
+    <div class="adm-grid-3" style="margin-bottom:20px;">
       <?php foreach ($p['plans'] as $pl): ?>
         <form method="POST" action="/admin/pricing/plan" style="padding:14px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;display:grid;gap:10px;">
           <input type="hidden" name="_weldo_csrf" value="<?= e(App\Core\Security::csrfToken()) ?>">
