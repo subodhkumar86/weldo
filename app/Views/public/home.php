@@ -392,6 +392,71 @@ $miniWidgets = [
   </div>
 </section>
 
+<!-- SECTION 6B: INTERACTIVE SOFTWARE RECOMMENDER -->
+<section class="section" style="padding-bottom:24px;">
+  <div class="container">
+    <?php
+      $recCatalog = [];
+      foreach ($products as $p) {
+          $tMap = [];
+          foreach ($p['plans'] as $pl) {
+              $tMap[$pl['tier']] = ['name' => $pl['name'], 'price' => (float)$pl['price']];
+          }
+          $recCatalog[$p['slug']] = [
+              'id' => (int)$p['id'],
+              'slug' => $p['slug'],
+              'name' => $p['name'],
+              'tagline' => $p['tagline'],
+              'plans' => $tMap,
+          ];
+      }
+    ?>
+    <div class="recommender-box" data-software-recommender data-rec-catalog='<?= e(json_encode($recCatalog, JSON_UNESCAPED_UNICODE)) ?>'>
+      <div>
+        <span class="eyebrow" style="color:#7DD3FC;">Instant Recommendation</span>
+        <h2 style="margin:0 0 8px;color:#FFFFFF;font-size:clamp(1.5rem,2.8vw,2.1rem);">Find Your Right WELDO Software in 2 Clicks</h2>
+        <p style="margin:0 0 20px;color:#CBD5E1;font-size:0.93rem;">Pick your primary business focus and current team stage to see the exact official annual plan &amp; 50/50 payment split.</p>
+
+        <div style="margin-bottom:16px;">
+          <div style="font-size:0.76rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#94A3B8;margin-bottom:8px;">1. Primary Operational Goal</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="rec-pill active" data-rec-goal="billing-account-crm">Billing &amp; Accounts</button>
+            <button type="button" class="rec-pill" data-rec-goal="business-crm">Customer Relationships</button>
+            <button type="button" class="rec-pill" data-rec-goal="inventory-manufacturing-erp">Inventory &amp; Manufacturing</button>
+            <button type="button" class="rec-pill" data-rec-goal="hrms-workforce-management">People &amp; Workforce</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.76rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#94A3B8;margin-bottom:8px;">2. Current Business Stage</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="rec-pill" data-rec-stage="starter">Small Team (Starter)</button>
+            <button type="button" class="rec-pill active" data-rec-stage="professional">Growing Business (Professional)</button>
+            <button type="button" class="rec-pill" data-rec-stage="enterprise">Established Scale (Enterprise)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-result-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:0.74rem;color:#7DD3FC;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Recommended Match</span>
+          <span class="pill-green" data-rec-tier-badge>Professional</span>
+        </div>
+        <h3 style="margin:0 0 4px;color:#FFFFFF;font-size:1.35rem;" data-rec-name>Billing &amp; Account CRM</h3>
+        <p style="margin:0 0 14px;color:#CBD5E1;font-size:0.86rem;" data-rec-tagline>Manage Billing, Customers &amp; Accounts Easily.</p>
+        <div style="font-family:var(--font-display);font-size:2.1rem;font-weight:800;color:#FFFFFF;margin-bottom:6px;font-variant-numeric:tabular-nums;">
+          <span data-rec-price>₹9,000</span> <span style="font-size:0.86rem;color:#94A3B8;font-weight:500;">/ year</span>
+        </div>
+        <div style="font-size:0.82rem;color:#BAE6FD;margin-bottom:18px;" data-rec-split>50/50 Payment: ₹4,500 before &middot; ₹4,500 after setup &middot; ₹0 installation fee</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="/products/billing-account-crm" class="btn btn-primary" data-rec-link>Explore Recommended Plan &rarr;</a>
+          <a href="/quote-generator" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">Generate PDF Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SECTION 6B: WHY WELDO + 4-STEP ONBOARDING + PRICING INTRO -->
 <section class="section">
   <div class="container">

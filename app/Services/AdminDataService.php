@@ -580,4 +580,16 @@ final class AdminDataService
         $this->pdo->prepare('UPDATE admin_users SET is_active = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?')->execute([$next, $id]);
         return true;
     }
+
+    public function getRegisteredMembers(): array
+    {
+        if (!$this->pdo) {
+            return [];
+        }
+        try {
+            return $this->pdo->query('SELECT id, full_name, business_name, phone, email, is_active, last_login_at, created_at FROM website_users ORDER BY id DESC')->fetchAll();
+        } catch (\Throwable $e) {
+            return [];
+        }
+    }
 }

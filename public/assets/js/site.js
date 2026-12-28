@@ -253,4 +253,114 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // Top Scroll Progress Bar
+  const progressBar = document.querySelector('[data-scroll-progress]');
+  if (progressBar) {
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - doc.clientHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      progressBar.style.width = pct + '%';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // Homepage 2-Click Software Recommender
+  const recBox = document.querySelector('[data-software-recommender]');
+  if (recBox) {
+    try {
+      const recCatalog = JSON.parse(recBox.getAttribute('data-rec-catalog') || '{}');
+      let goal = 'billing-account-crm';
+      let stage = 'professional';
+      const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+      const goalBtns = recBox.querySelectorAll('[data-rec-goal]');
+      const stageBtns = recBox.querySelectorAll('[data-rec-stage]');
+
+      const renderRec = () => {
+        const item = recCatalog[goal];
+        if (!item || !item.plans || !item.plans[stage]) return;
+        const pl = item.plans[stage];
+        const half = pl.price / 2;
+        const elName = recBox.querySelector('[data-rec-name]');
+        const elTag = recBox.querySelector('[data-rec-tagline]');
+        const elPrice = recBox.querySelector('[data-rec-price]');
+        const elTier = recBox.querySelector('[data-rec-tier-badge]');
+        const elSplit = recBox.querySelector('[data-rec-split]');
+        const elLink = recBox.querySelector('[data-rec-link]');
+        if (elName) elName.textContent = item.name;
+        if (elTag) elTag.textContent = item.tagline;
+        if (elPrice) elPrice.textContent = fmt(pl.price);
+        if (elTier) elTier.textContent = pl.name;
+        if (elSplit) elSplit.textContent = '50/50 Payment: ' + fmt(half) + ' before · ' + fmt(half) + ' after setup · ₹0 installation fee';
+        if (elLink) elLink.setAttribute('href', '/products/' + item.slug);
+      };
+
+      goalBtns.forEach((b) => b.addEventListener('click', () => {
+        goal = String(b.getAttribute('data-rec-goal'));
+        goalBtns.forEach((x) => x.classList.toggle('active', x === b));
+        renderRec();
+      }));
+      stageBtns.forEach((b) => b.addEventListener('click', () => {
+        stage = String(b.getAttribute('data-rec-stage'));
+        stageBtns.forEach((x) => x.classList.toggle('active', x === b));
+        renderRec();
+      }));
+      renderRec();
+    } catch (e) {}
+  }
+
+  // Instant Multi-Product Quotation Generator (/quote-generator)
+  const qBuilder = document.querySelector('[data-quote-builder]');
+  if (qBuilder) {
+    try {
+      const prods = JSON.parse(qBuilder.getAttribute('data-products') || '[]');
+      let tier = 'professional';
+      const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+      const compIn = qBuilder.querySelector('[data-q-company]');
+      const persIn = qBuilder.querySelector('[data-q-person]');
+      const checks = qBuilder.querySelectorAll('[data-q-prod]');
+      const tierBtns = qBuilder.querySelectorAll('[data-q-tier]');
+      const outComp = qBuilder.querySelector('[data-q-out-company]');
+      const outPers = qBuilder.querySelector('[data-q-out-person]');
+      const outTier = qBuilder.querySelector('[data-q-out-tier]');
+      const outRows = qBuilder.querySelector('[data-q-out-rows]');
+      const outTotal = qBuilder.querySelector('[data-q-out-total]');
+      const outH1 = qBuilder.querySelector('[data-q-out-h1]');
+      const outH2 = qBuilder.querySelector('[data-q-out-h2]');
+
+      const renderQuote = () => {
+        if (outComp) outComp.textContent = (compIn && compIn.value.trim()) ? compIn.value.trim() : 'Your Business Name';
+        if (outPers) outPers.textContent = (persIn && persIn.value.trim()) ? ' (' + persIn.value.trim() + ')' : '';
+        if (outTier) outTier.textContent = tier.charAt(0).toUpperCase() + tier.slice(1);
+
+        let total = 0;
+        let html = '';
+        checks.forEach((cb) => {
+          if (!cb.checked) return;
+          const p = prods.find((x) => Number(x.id) === Number(cb.value));
+          if (!p) return;
+          const price = Number((p.prices && p.prices[tier]) || 0);
+          total += price;
+          html += '<tr><td><strong>' + p.name + '</strong>' + (p.promo_eligible ? ' <span class="tag-cms">10% Offer Eligible</span>' : '') + '</td><td style="text-align:right;font-weight:700;">' + fmt(price) + '/yr</td></tr>';
+        });
+        if (!html) html = '<tr><td colspan="2" style="color:#64748B;">Select at least one official WELDO software product.</td></tr>';
+        if (outRows) outRows.innerHTML = html;
+        if (outTotal) outTotal.textContent = fmt(total) + ' / year';
+        if (outH1) outH1.textContent = fmt(total / 2);
+        if (outH2) outH2.textContent = fmt(total / 2);
+      };
+
+      if (compIn) compIn.addEventListener('input', renderQuote);
+      if (persIn) persIn.addEventListener('input', renderQuote);
+      checks.forEach((cb) => cb.addEventListener('change', renderQuote));
+      tierBtns.forEach((b) => b.addEventListener('click', () => {
+        tier = String(b.getAttribute('data-q-tier'));
+        tierBtns.forEach((x) => x.classList.toggle('active', x === b));
+        renderQuote();
+      }));
+      renderQuote();
+    } catch (e) {}
+  }
 });

@@ -255,6 +255,14 @@ $router->get('/support', static function () use ($view, $shared): void {
     ]));
 });
 
+$router->get('/quote-generator', static function () use ($view, $shared): void {
+    $view->render('public/quote-generator', $shared([
+        'pageTitle' => 'Instant Commercial Quotation Generator | WELDO',
+        'metaDescription' => 'Build and print a branded WELDO annual cloud software quotation with 50/50 payment breakdown.',
+        'activeNav' => 'resources',
+    ]));
+});
+
 $router->get('/request-quote', static function () use ($view, $shared): void {
     $view->render('public/lead-page', $shared([
         'pageTitle' => 'Request a Quote | WELDO',
@@ -818,6 +826,31 @@ $router->post('/admin/settings/save', static function () use ($adminAuth, $admin
     $_SESSION['admin_flash'] = ['message' => 'Website settings saved.'];
     header('Location: /admin/settings');
     exit;
+});
+
+$router->get('/admin/members', static function () use ($view, $adminAuth, $adminData): void {
+    $user = $adminAuth->requireAuth('leads.manage');
+    $view->render('admin/members', [
+        'pageTitle' => 'Registered Members — WELDO Admin',
+        'pageHeading' => 'Registered Portal Members',
+        'adminNav' => 'members',
+        'adminUser' => $user,
+        'members' => $adminData->getRegisteredMembers(),
+    ], 'layouts/admin');
+});
+
+$router->get('/admin/members/export', static function () use ($adminAuth, $adminData): void {
+    $user = $adminAuth->requireAuth('leads.export');
+    $members = $adminData->getRegisteredMembers();
+    $adminAuth->logAudit((int)$user['id'], 'members_exported', 'website_user', null, 'Exported ' . count($members) . ' portal members to CSV');
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="weldo-members-' . date('Ymd-His') . '.csv"');
+    $out = fopen('php://output', 'w');
+    fputcsv($out, ['ID', 'Full Name', 'Business Name', 'Email', 'Phone', 'Last Login', 'Created At']);
+    foreach ($members as $m) {
+        fputcsv($out, [$m['id'], $m['full_name'], $m['business_name'], $m['email'], $m['phone'], $m['last_login_at'], $m['created_at']]);
+    }
+    fclose($out);
 });
 
 $router->get('/admin/demos', static function () use ($view, $adminAuth, $adminData): void {

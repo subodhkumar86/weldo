@@ -25,6 +25,7 @@ unset($_SESSION['admin_flash']);
       <ul class="admin-nav">
         <li><a href="/admin" class="<?= ($adminNav ?? '') === 'dashboard' ? 'active' : '' ?>">Dashboard</a></li>
         <li><a href="/admin/leads" class="<?= ($adminNav ?? '') === 'leads' ? 'active' : '' ?>">Leads &amp; CRM Pipeline</a></li>
+        <li><a href="/admin/members" class="<?= ($adminNav ?? '') === 'members' ? 'active' : '' ?>">Registered Members</a></li>
         <li><a href="/admin/demos" class="<?= ($adminNav ?? '') === 'demos' ? 'active' : '' ?>">Demo Requests</a></li>
         <li><a href="/admin/pricing" class="<?= ($adminNav ?? '') === 'pricing' ? 'active' : '' ?>">Pricing &amp; 10% Promo</a></li>
         <li><a href="/admin/products" class="<?= ($adminNav ?? '') === 'products' ? 'active' : '' ?>">Official Products (4)</a></li>

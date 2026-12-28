@@ -20,6 +20,7 @@
   <?php endif; ?>
 </head>
 <body>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   <div class="top-ribbon">
     <span><strong>100% Cloud-Based Software</strong> &middot; No Installation Charges &middot; 50% Before / 50% After Payment</span>
     <?php if (!empty($promotion)): ?>
@@ -99,6 +100,7 @@
           <li class="nav-item">
             <a href="/blog" class="nav-trigger <?= ($activeNav ?? '') === 'resources' ? 'active' : '' ?>">Resources &#9662;</a>
             <div class="mega-menu mega-sm" role="menu">
+              <a href="/quote-generator" class="mega-link"><span><strong>Instant Quote Generator</strong><span>Build &amp; download a PDF proposal</span></span></a>
               <a href="/blog" class="mega-link"><span><strong>Blog &amp; Articles</strong><span>Cloud billing, CRM, ERP &amp; HR insights</span></span></a>
               <a href="/guides" class="mega-link"><span><strong>Buying Guides</strong><span>Choose the right annual cloud plan</span></span></a>
               <a href="/faqs" class="mega-link"><span><strong>FAQs</strong><span>Pricing, cloud setup &amp; onboarding answers</span></span></a>
