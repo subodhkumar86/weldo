@@ -263,6 +263,22 @@ $router->get('/quote-generator', static function () use ($view, $shared): void {
     ]));
 });
 
+$router->get('/roi-calculator', static function () use ($view, $shared): void {
+    $view->render('public/roi-calculator', $shared([
+        'pageTitle' => 'ROI & Daily Cost Calculator | WELDO Cloud Software',
+        'metaDescription' => 'Calculate your daily software cost and illustrative time savings with WELDO annual cloud plans.',
+        'activeNav' => 'resources',
+    ]));
+});
+
+$router->get('/compare', static function () use ($view, $shared): void {
+    $view->render('public/compare', $shared([
+        'pageTitle' => 'Compare All 4 Official Software Products | WELDO',
+        'metaDescription' => 'Side-by-side comparison of WELDO Billing & Account CRM, Business CRM, Inventory & Manufacturing ERP, and HRMS & Workforce Management.',
+        'activeNav' => 'products',
+    ]));
+});
+
 $router->get('/request-quote', static function () use ($view, $shared): void {
     $view->render('public/lead-page', $shared([
         'pageTitle' => 'Request a Quote | WELDO',
@@ -432,7 +448,7 @@ $router->get('/robots.txt', static function () use ($config): void {
 $router->get('/sitemap.xml', static function () use ($config, $siteData): void {
     header('Content-Type: application/xml; charset=utf-8');
     $base = rtrim($config['app']['url'] ?? 'https://weldo.in', '/');
-    $urls = ['/', '/products', '/pricing', '/solutions', '/industries', '/about', '/our-approach', '/blog', '/guides', '/faqs', '/book-demo', '/request-quote', '/contact-sales', '/contact', '/support', '/partnership', '/careers'];
+    $urls = ['/', '/products', '/compare', '/pricing', '/quote-generator', '/roi-calculator', '/solutions', '/industries', '/about', '/our-approach', '/blog', '/guides', '/faqs', '/book-demo', '/request-quote', '/contact-sales', '/contact', '/support', '/partnership', '/careers'];
     foreach ($siteData->getProducts() as $p) {
         $urls[] = '/products/' . $p['slug'];
     }

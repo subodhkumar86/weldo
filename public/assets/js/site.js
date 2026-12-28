@@ -363,4 +363,116 @@ document.addEventListener('DOMContentLoaded', () => {
       renderQuote();
     } catch (e) {}
   }
+
+  // Global Command Palette (Ctrl+K / Cmd+K)
+  const cmdPalette = document.querySelector('[data-cmd-palette]');
+  if (cmdPalette) {
+    const cmdInput = cmdPalette.querySelector('[data-cmd-input]');
+    const cmdItems = cmdPalette.querySelectorAll('[data-cmd-text]');
+    const openCmd = () => {
+      cmdPalette.hidden = false;
+      if (cmdInput) { cmdInput.value = ''; cmdInput.focus(); }
+      cmdItems.forEach((it) => { it.style.display = ''; });
+    };
+    const closeCmd = () => { cmdPalette.hidden = true; };
+
+    document.querySelectorAll('[data-cmd-open]').forEach((b) => b.addEventListener('click', openCmd));
+    cmdPalette.querySelectorAll('[data-cmd-close]').forEach((b) => b.addEventListener('click', closeCmd));
+    cmdPalette.addEventListener('click', (e) => { if (e.target === cmdPalette) closeCmd(); });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdPalette.hidden) openCmd(); else closeCmd();
+      } else if (e.key === 'Escape' && !cmdPalette.hidden) {
+        closeCmd();
+      }
+    });
+
+    if (cmdInput) {
+      cmdInput.addEventListener('input', () => {
+        const q = cmdInput.value.trim().toLowerCase();
+        cmdItems.forEach((it) => {
+          const txt = (it.getAttribute('data-cmd-text') || '').toLowerCase();
+          it.style.display = (!q || txt.includes(q)) ? '' : 'none';
+        });
+      });
+    }
+  }
+
+  // Smart WELDO Quick Assistant
+  const astRoot = document.querySelector('[data-assistant]');
+  if (astRoot) {
+    const panel = astRoot.querySelector('[data-assistant-panel]');
+    const log = astRoot.querySelector('[data-assistant-log]');
+    astRoot.querySelectorAll('[data-assistant-toggle]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (panel) panel.hidden = !panel.hidden;
+      });
+    });
+
+    const answers = {
+      pricing: '<strong>Official Annual Cloud Plans (INR):</strong><br>&bull; Billing &amp; Account CRM: ₹5,000 / ₹9,000 / ₹15,000<br>&bull; Business CRM: ₹6,000 / ₹10,000 / ₹17,000<br>&bull; Inventory &amp; Mfg ERP: ₹10,000 / ₹18,000 / ₹30,000<br>&bull; HRMS &amp; Workforce: ₹5,000 / ₹10,000 / ₹17,000<br><a href="/pricing" style="color:#1D4ED8;font-weight:700;">Open Full Pricing &rarr;</a>',
+      payment: '<strong>Commercial Terms:</strong> 100% Cloud-Based, <strong>₹0 installation charges</strong>, ~2-day estimated installation (subject to confirmation), and a flexible <strong>50% before / 50% after installation</strong> payment plan.',
+      discount: '<strong>10% Instant Discount:</strong> Applies to <strong>selected products only</strong> (not automatically to every product or plan). Check current eligible products on <a href="/pricing" style="color:#1D4ED8;font-weight:700;">Pricing &rarr;</a>',
+      quote: 'You can generate and download a branded multi-product PDF quotation instantly on our <a href="/quote-generator" style="color:#1D4ED8;font-weight:700;">Instant Quote Generator &rarr;</a>'
+    };
+
+    astRoot.querySelectorAll('[data-ast-q]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const key = chip.getAttribute('data-ast-q');
+        if (!log || !answers[key]) return;
+        const div = document.createElement('div');
+        div.className = 'ast-bubble';
+        div.innerHTML = answers[key];
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      });
+    });
+  }
+
+  // ROI & Daily Cost Calculator (/roi-calculator)
+  const roiRoot = document.querySelector('[data-roi-calc]');
+  if (roiRoot) {
+    try {
+      const prods = JSON.parse(roiRoot.getAttribute('data-roi-products') || '[]');
+      const prodSel = roiRoot.querySelector('[data-roi-product]');
+      const teamRange = roiRoot.querySelector('[data-roi-team]');
+      const hrsRange = roiRoot.querySelector('[data-roi-hours]');
+      const tierBtns = roiRoot.querySelectorAll('[data-roi-tier]');
+      let tier = 'professional';
+      const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+
+      const renderRoi = () => {
+        const pid = prodSel ? Number(prodSel.value) : (prods[0] ? prods[0].id : 1);
+        const prod = prods.find((x) => Number(x.id) === pid) || prods[0];
+        if (!prod) return;
+        const team = teamRange ? Number(teamRange.value) : 5;
+        const hrs = hrsRange ? Number(hrsRange.value) : 12;
+        const annual = Number(prod[tier] || prod.professional);
+        const daily = Math.max(1, Math.round(annual / 365));
+        const moSaved = Math.round(hrs * 4.33 * 0.45);
+        const yrSaved = Math.round(hrs * 52 * 0.45);
+
+        const set = (sel, txt) => { const el = roiRoot.querySelector(sel); if (el) el.textContent = txt; };
+        set('[data-roi-team-val]', team + ' members');
+        set('[data-roi-hours-val]', hrs + ' hrs/week');
+        set('[data-roi-out-name]', prod.name + ' (' + tier.charAt(0).toUpperCase() + tier.slice(1) + ')');
+        set('[data-roi-out-daily]', fmt(daily));
+        set('[data-roi-out-annual]', fmt(annual) + ' / year');
+        set('[data-roi-out-mo-hrs]', moSaved + ' hrs / mo');
+        set('[data-roi-out-yr-hrs]', yrSaved + ' hrs / yr');
+      };
+
+      if (prodSel) prodSel.addEventListener('change', renderRoi);
+      if (teamRange) teamRange.addEventListener('input', renderRoi);
+      if (hrsRange) hrsRange.addEventListener('input', renderRoi);
+      tierBtns.forEach((b) => b.addEventListener('click', () => {
+        tier = String(b.getAttribute('data-roi-tier'));
+        tierBtns.forEach((x) => x.classList.toggle('active', x === b));
+        renderRoi();
+      }));
+      renderRoi();
+    } catch (e) {}
+  }
 });

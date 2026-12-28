@@ -56,7 +56,7 @@
               </div>
               <div class="mega-footer">
                 <span style="color:var(--ink-500);">Official 4-Product Annual Cloud Catalogue</span>
-                <a href="/products" style="color:var(--blue-700);font-weight:700;">Compare All Products &rarr;</a>
+                <a href="/compare" style="color:var(--blue-700);font-weight:700;">Compare All 4 Products &rarr;</a>
               </div>
             </div>
           </li>
@@ -101,8 +101,9 @@
             <a href="/blog" class="nav-trigger <?= ($activeNav ?? '') === 'resources' ? 'active' : '' ?>">Resources &#9662;</a>
             <div class="mega-menu mega-sm" role="menu">
               <a href="/quote-generator" class="mega-link"><span><strong>Instant Quote Generator</strong><span>Build &amp; download a PDF proposal</span></span></a>
+              <a href="/roi-calculator" class="mega-link"><span><strong>ROI &amp; Daily Cost Calculator</strong><span>See daily cost (~₹14/day) &amp; time saved</span></span></a>
+              <a href="/compare" class="mega-link"><span><strong>Side-by-Side Comparison</strong><span>Compare all 4 official products</span></span></a>
               <a href="/blog" class="mega-link"><span><strong>Blog &amp; Articles</strong><span>Cloud billing, CRM, ERP &amp; HR insights</span></span></a>
-              <a href="/guides" class="mega-link"><span><strong>Buying Guides</strong><span>Choose the right annual cloud plan</span></span></a>
               <a href="/faqs" class="mega-link"><span><strong>FAQs</strong><span>Pricing, cloud setup &amp; onboarding answers</span></span></a>
               <a href="/support" class="mega-link"><span><strong>Support</strong><span>Submit a support or onboarding request</span></span></a>
             </div>
@@ -122,6 +123,9 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" class="cmd-trigger btn-ghost" data-cmd-open aria-label="Quick search (Ctrl+K)">
+          <span>Search</span><kbd>Ctrl K</kbd>
+        </button>
         <?php if (!empty($_SESSION['weldo_user']['id'])): ?>
           <a href="/account" class="btn btn-outline">My Account</a>
         <?php else: ?>
@@ -218,15 +222,8 @@
     </div>
   </footer>
 
-  <?php if (!empty($settings['whatsapp_number'])): ?>
-    <a href="https://wa.me/<?= e(preg_replace('/\D+/', '', $settings['whatsapp_number'])) ?>" target="_blank" rel="noopener noreferrer" class="floating-cta">
-      WhatsApp Sales
-    </a>
-  <?php else: ?>
-    <button type="button" class="floating-cta" data-open-demo-modal>Book Free Demo</button>
-  <?php endif; ?>
-
   <?php require BASE_PATH . '/app/Views/partials/demo-modal.php'; ?>
+  <?php require BASE_PATH . '/app/Views/partials/smart-widgets.php'; ?>
 
   <script src="/assets/js/site.js" defer></script>
 </body>
