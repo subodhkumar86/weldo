@@ -199,22 +199,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Smooth progressive scroll reveal for cards & sections
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const targets = document.querySelectorAll('.bento-card, .workflow-node, .promo-banner, .estimator-shell');
-    if (targets.length > 0) {
-      document.documentElement.classList.add('js-ready');
-      targets.forEach((el) => el.classList.add('reveal'));
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      targets.forEach((el) => obs.observe(el));
-    }
+  // Reveal floating assistant cleanly after scrolling past the hero (never covers hero)
+  const assistantWrap = document.querySelector('[data-assistant]');
+  if (assistantWrap) {
+    const toggleAst = () => {
+      assistantWrap.classList.toggle('visible', window.scrollY > 380);
+    };
+    window.addEventListener('scroll', toggleAst, { passive: true });
+    toggleAst();
   }
 
   // Quick Demo Modal controller (open, close, Escape, backdrop click)

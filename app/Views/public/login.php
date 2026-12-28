@@ -10,7 +10,7 @@
       <!-- Visible Dummy Credentials Box for Easy Testing -->
       <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:0.84rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-          <strong style="color:#1E40AF;">Demo Login Credentials (For Testing)</strong>
+          <strong style="color:#1E40AF;">Demo Credentials</strong>
           <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('u_email').value='demo@weldo.in';document.getElementById('u_pass').value='WeldoDemo@2026';" style="padding:5px 10px;font-size:0.76rem;">
             Auto-Fill Demo
           </button>

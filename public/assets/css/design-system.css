@@ -128,7 +128,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  height: 74px;
+  height: 68px;
 }
 
 .brand-link { display: inline-flex; align-items: center; flex-shrink: 0; }
@@ -136,7 +136,7 @@ img { max-width: 100%; display: block; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -148,9 +148,9 @@ img { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 8px 11px;
+  padding: 7px 11px;
   border-radius: var(--r-sm);
-  font-size: 0.89rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink-700);
   background: transparent;
@@ -226,7 +226,8 @@ img { max-width: 100%; display: block; }
   font-size: 0.82rem;
 }
 
-.header-actions { display: flex; align-items: center; gap: 8px; }
+.header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.header-actions .btn { height: 38px; padding: 0 15px; font-size: 0.85rem; }
 
 .mobile-menu-btn {
   display: none;
@@ -299,10 +300,20 @@ img { max-width: 100%; display: block; }
     radial-gradient(ellipse 75% 55% at 50% -10%, rgba(37, 99, 235, 0.13), transparent 70%),
     radial-gradient(circle at 88% 35%, rgba(14, 165, 233, 0.11), transparent 45%),
     linear-gradient(180deg, #F8FAFF 0%, #FFFFFF 100%);
-  padding: 68px 0 84px;
+  padding: 46px 0 58px;
   overflow: hidden;
   border-bottom: 1px solid var(--border-light);
 }
+
+.hero-compact {
+  padding: 28px 0 26px !important;
+}
+.hero-compact h1 {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem) !important;
+  margin-bottom: 8px !important;
+}
+.hero-compact .hero-pill { margin-bottom: 10px; }
+.hero-compact .hero-sub { font-size: 0.96rem; }
 
 .hero-light::before {
   content: '';
@@ -844,8 +855,8 @@ img { max-width: 100%; display: block; }
 .pill-blue { background: rgba(56, 189, 248, 0.18); color: #7DD3FC; padding: 2px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 600; }
 
 /* Sections */
-.section { padding: 84px 0; }
-.section-sm { padding: 48px 0; }
+.section { padding: 68px 0; }
+.section-sm { padding: 36px 0; }
 .section-muted { background: var(--bg-subtle); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
 .section-dark { background: radial-gradient(circle at 80% 10%, rgba(37, 99, 235, 0.25), transparent 50%), var(--navy-950); color: #FFFFFF; }
 .section-dark h2, .section-dark h3 { color: #FFFFFF; }
@@ -966,13 +977,37 @@ img { max-width: 100%; display: block; }
 /* Sticky Pricing Jump Bar */
 .pricing-jumpbar {
   position: sticky;
-  top: 74px;
+  top: 68px;
   z-index: 80;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
-  padding: 12px 0;
+  padding: 10px 0;
 }
+
+/* Collapsible Pricing Comparison Accordion */
+.compare-accordion {
+  margin-top: 20px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--r-md);
+  background: #FFFFFF;
+  overflow: hidden;
+}
+.compare-accordion summary {
+  list-style: none;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--navy-900);
+  background: var(--bg-subtle);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.compare-accordion summary::-webkit-details-marker { display: none; }
+.compare-accordion[open] summary { border-bottom: 1px solid var(--border-light); }
+.compare-accordion .table-wrap { margin-top: 0; border: 0; border-radius: 0; box-shadow: none; }
 
 .jump-pills {
   display: flex;
@@ -1271,7 +1306,7 @@ img { max-width: 100%; display: block; }
 .cmd-item strong { display: block; font-size: 0.9rem; color: var(--ink-900); }
 .cmd-item span { display: block; font-size: 0.78rem; color: var(--ink-500); }
 
-/* Smart Interactive WELDO Quick Assistant */
+/* Smart Interactive WELDO Quick Assistant (revealed cleanly after hero scroll) */
 .weldo-assistant {
   position: fixed;
   right: 20px;
@@ -1281,6 +1316,16 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.weldo-assistant.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .assistant-fab {
@@ -1412,15 +1457,16 @@ img { max-width: 100%; display: block; }
 
 @media (max-width: 680px) {
   .container { padding: 0 16px; }
-  .section { padding: 56px 0; }
-  .top-ribbon { font-size: 0.74rem; padding: 7px 12px; }
-  .header-inner { gap: 8px; height: 64px; }
+  .section { padding: 48px 0; }
+  .top-ribbon { font-size: 0.75rem; padding: 7px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ribbon-desktop-only { display: none; }
+  .header-inner { gap: 8px; height: 62px; }
   .brand-link img { height: 26px; }
   .header-actions { gap: 6px; }
-  .header-actions .btn-primary { padding: 7px 10px; font-size: 0.78rem; }
-  .mobile-menu-btn { padding: 7px 10px; font-size: 0.8rem; }
-  .hero-light { padding: 40px 0 52px; }
-  .hero { padding: 44px 0 52px; }
+  .header-actions .btn-primary { height: 34px; padding: 0 11px; font-size: 0.78rem; }
+  .mobile-menu-btn { padding: 6px 10px; font-size: 0.8rem; }
+  .hero-light { padding: 32px 0 44px; }
+  .hero { padding: 38px 0 44px; }
   .grid-4, .grid-3, .grid-2, .workflow-track, .form-grid, .footer-grid, .mock-kpi-row, .hero-checks {
     grid-template-columns: 1fr;
   }
@@ -1444,7 +1490,8 @@ img { max-width: 100%; display: block; }
   .promo-banner { padding: 22px 18px; }
   .weldo-modal-card { padding: 20px; max-height: 90vh; overflow-y: auto; }
   .price-figure { font-size: 2rem; }
-  .floating-cta { right: 14px; bottom: 14px; padding: 10px 15px; font-size: 0.82rem; }
+  .assistant-fab { width: 48px; height: 48px; padding: 0; justify-content: center; }
+  .assistant-fab .fab-label { display: none; }
 }
 
 @media print {

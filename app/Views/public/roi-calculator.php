@@ -11,7 +11,7 @@ foreach ($products as $p) {
     ];
 }
 ?>
-<section class="hero-light" style="padding:52px 0 58px;">
+<section class="hero-light hero-compact">
   <div class="container">
     <nav class="breadcrumbs" style="color:var(--ink-500);"><a href="/" style="color:var(--ink-700);">Home</a><span>/</span><span>ROI &amp; Daily Cost Calculator</span></nav>
     <div class="hero-pill"><span class="pulse-dot"></span><span>Interactive Value &amp; Daily Cost Estimator</span></div>

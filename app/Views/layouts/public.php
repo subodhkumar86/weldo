@@ -22,9 +22,9 @@
 <body>
   <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
   <div class="top-ribbon">
-    <span><strong>100% Cloud-Based Software</strong> &middot; No Installation Charges &middot; 50% Before / 50% After Payment</span>
+    <span><strong>100% Cloud-Based</strong><span class="ribbon-desktop-only"> &middot; Zero Installation Fees &middot; 50% Before / 50% After Payment</span></span>
     <?php if (!empty($promotion)): ?>
-      <a href="/pricing"><?= e($promotion['badge']) ?> on Selected Products &rarr;</a>
+      <a href="/pricing">10% Off Selected Plans &rarr;</a>
     <?php endif; ?>
   </div>
 
@@ -36,10 +36,6 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links">
-          <li class="nav-item">
-            <a href="/" class="nav-trigger <?= ($activeNav ?? '') === 'home' ? 'active' : '' ?>">Home</a>
-          </li>
-
           <li class="nav-item">
             <a href="/products" class="nav-trigger <?= ($activeNav ?? '') === 'products' ? 'active' : '' ?>">Products &#9662;</a>
             <div class="mega-menu" role="menu">
@@ -123,14 +119,10 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="cmd-trigger btn-ghost" data-cmd-open aria-label="Quick search (Ctrl+K)">
-          <span>Search</span><kbd>Ctrl K</kbd>
-        </button>
         <?php if (!empty($_SESSION['weldo_user']['id'])): ?>
           <a href="/account" class="btn btn-outline">My Account</a>
         <?php else: ?>
           <a href="/login" class="btn btn-ghost">Login</a>
-          <a href="/signup" class="btn btn-outline">Sign Up</a>
         <?php endif; ?>
         <a href="/book-demo" class="btn btn-primary">Book a Demo</a>
         <button type="button" class="mobile-menu-btn" data-mobile-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>

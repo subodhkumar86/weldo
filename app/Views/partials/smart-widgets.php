@@ -47,6 +47,6 @@
   </div>
   <button type="button" class="assistant-fab" data-assistant-toggle aria-label="Open WELDO Quick Assistant">
     <span>&#128172;</span>
-    <span>WELDO Help &amp; Demo</span>
+    <span class="fab-label">WELDO Help</span>
   </button>
 </div>

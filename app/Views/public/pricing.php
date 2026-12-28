@@ -171,28 +171,34 @@ $promoIds = $promotion['applicable_product_ids'] ?? [];
           <?php endforeach; ?>
         </div>
 
-        <div class="table-wrap">
-          <table class="compare-table" aria-label="<?= e($product['name']) ?> Plan Comparison">
-            <thead>
-              <tr>
-                <th>Specification / Commercial Term</th>
-                <th>Starter (<?= inr($product['plans'][0]['price']) ?>/yr)</th>
-                <th>Professional (<?= inr($product['plans'][1]['price']) ?>/yr)</th>
-                <th>Enterprise (<?= inr($product['plans'][2]['price']) ?>/yr)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <?php foreach ($product['comparison_rows'] ?? [] as $row): ?>
+        <details class="compare-accordion">
+          <summary>
+            <span>Compare <?= e($product['name']) ?> Plans (Starter vs. Professional vs. Enterprise)</span>
+            <span style="color:var(--blue-700);font-size:0.84rem;">View Table &#9662;</span>
+          </summary>
+          <div class="table-wrap">
+            <table class="compare-table" aria-label="<?= e($product['name']) ?> Plan Comparison">
+              <thead>
                 <tr>
-                  <td><strong><?= e($row['feature_label']) ?></strong></td>
-                  <td><?= !empty($row['is_verified']) ? e($row['starter_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['starter_value']))) . '</span>' ?></td>
-                  <td><?= !empty($row['is_verified']) ? e($row['professional_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['professional_value']))) . '</span>' ?></td>
-                  <td><?= !empty($row['is_verified']) ? e($row['enterprise_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['enterprise_value']))) . '</span>' ?></td>
+                  <th>Specification / Commercial Term</th>
+                  <th>Starter (<?= inr($product['plans'][0]['price']) ?>/yr)</th>
+                  <th>Professional (<?= inr($product['plans'][1]['price']) ?>/yr)</th>
+                  <th>Enterprise (<?= inr($product['plans'][2]['price']) ?>/yr)</th>
                 </tr>
-              <?php endforeach; ?>
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                <?php foreach ($product['comparison_rows'] ?? [] as $row): ?>
+                  <tr>
+                    <td><strong><?= e($row['feature_label']) ?></strong></td>
+                    <td><?= !empty($row['is_verified']) ? e($row['starter_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['starter_value']))) . '</span>' ?></td>
+                    <td><?= !empty($row['is_verified']) ? e($row['professional_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['professional_value']))) . '</span>' ?></td>
+                    <td><?= !empty($row['is_verified']) ? e($row['enterprise_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['enterprise_value']))) . '</span>' ?></td>
+                  </tr>
+                <?php endforeach; ?>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     <?php endforeach; ?>
 

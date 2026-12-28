@@ -488,27 +488,6 @@ $miniWidgets = [
         <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Complete the remaining 50% after installation and run your business smoothly from the cloud.</p>
       </div>
     </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <span class="eyebrow">Starter Tier</span>
-        <h3 style="margin:0 0 6px;font-size:1.2rem;">For Small &amp; Growing Teams</h3>
-        <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-500);flex:1;">Annual cloud plans starting from ₹5,000/year to replace manual spreadsheets with structured operations.</p>
-        <a href="/pricing" style="font-weight:700;color:var(--blue-700);font-size:0.9rem;">Compare Starter Plans &rarr;</a>
-      </div>
-      <div class="card card-highlighted">
-        <span class="eyebrow">Professional Tier</span>
-        <h3 style="margin:0 0 6px;font-size:1.2rem;">For Expanding Businesses</h3>
-        <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-500);flex:1;">Annual cloud plans from ₹9,000–₹18,000/year built for active multi-member coordination and higher volume.</p>
-        <a href="/pricing" style="font-weight:700;color:var(--blue-700);font-size:0.9rem;">Compare Professional Plans &rarr;</a>
-      </div>
-      <div class="card">
-        <span class="eyebrow">Enterprise Tier</span>
-        <h3 style="margin:0 0 6px;font-size:1.2rem;">For Established Organizations</h3>
-        <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-500);flex:1;">Annual cloud plans from ₹15,000–₹30,000/year designed for broader operational scale and tailored onboarding.</p>
-        <a href="/pricing" style="font-weight:700;color:var(--blue-700);font-size:0.9rem;">Compare Enterprise Plans &rarr;</a>
-      </div>
-    </div>
   </div>
 </section>
 

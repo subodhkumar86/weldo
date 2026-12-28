@@ -17,7 +17,7 @@ foreach ($products as $p) {
     ];
 }
 ?>
-<section class="hero-light" style="padding:48px 0 54px;">
+<section class="hero-light hero-compact">
   <div class="container">
     <nav class="breadcrumbs" style="color:var(--ink-500);"><a href="/" style="color:var(--ink-700);">Home</a><span>/</span><span>Instant Quotation Generator</span></nav>
     <div class="hero-pill"><span class="pulse-dot"></span><span>Instant Commercial Proposal &middot; Multi-Product Support</span></div>
