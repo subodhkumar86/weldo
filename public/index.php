@@ -39,6 +39,7 @@ $pdo = App\Core\Database::connect($config['database'] ?? []);
 $siteData = new App\Services\SiteDataService($pdo, $fallbackCatalogue);
 $leadService = new App\Services\LeadService($pdo);
 $notifier = new App\Services\NotificationService($config['mail'] ?? []);
+$userAuth = new App\Services\UserAuthService($pdo);
 $adminAuth = new App\Services\AdminAuthService($pdo, $config['security'] ?? []);
 $adminData = new App\Services\AdminDataService($pdo);
 $view = new App\Core\View(BASE_PATH . '/app/Views');
@@ -436,6 +437,90 @@ $router->get('/sitemap.xml', static function () use ($config, $siteData): void {
         echo '  <url><loc>' . htmlspecialchars($base . $u, ENT_XML1, 'UTF-8') . "</loc></url>\n";
     }
     echo '</urlset>';
+});
+
+// -------------------- USER LOGIN / SIGNUP / ACCOUNT --------------------
+
+$router->get('/login', static function () use ($view, $shared, $userAuth): void {
+    if ($userAuth->isAuthenticated()) {
+        header('Location: /account');
+        exit;
+    }
+    $err = $_SESSION['user_auth_error'] ?? null;
+    unset($_SESSION['user_auth_error']);
+    $view->render('public/login', $shared([
+        'pageTitle' => 'Login — WELDO Account',
+        'metaDescription' => 'Sign in to your WELDO account or test with demo credentials.',
+        'error' => $err,
+    ]));
+});
+
+$router->post('/login', static function () use ($userAuth): void {
+    if (!App\Core\Security::verifyCsrf($_POST['_weldo_csrf'] ?? null)) {
+        $_SESSION['user_auth_error'] = 'Security token expired. Please try again.';
+        header('Location: /login');
+        exit;
+    }
+    $res = $userAuth->login((string)($_POST['email'] ?? ''), (string)($_POST['password'] ?? ''));
+    if (empty($res['ok'])) {
+        $_SESSION['user_auth_error'] = $res['error'] ?? 'Login failed.';
+        header('Location: /login');
+        exit;
+    }
+    header('Location: /account');
+    exit;
+});
+
+$router->get('/signup', static function () use ($view, $shared, $userAuth): void {
+    if ($userAuth->isAuthenticated()) {
+        header('Location: /account');
+        exit;
+    }
+    $err = $_SESSION['user_auth_error'] ?? null;
+    unset($_SESSION['user_auth_error']);
+    $view->render('public/signup', $shared([
+        'pageTitle' => 'Sign Up — Create WELDO Account',
+        'metaDescription' => 'Create a free WELDO account to track demos, pricing proposals, and software enquiries.',
+        'error' => $err,
+    ]));
+});
+
+$router->post('/signup', static function () use ($userAuth): void {
+    if (!App\Core\Security::verifyCsrf($_POST['_weldo_csrf'] ?? null)) {
+        $_SESSION['user_auth_error'] = 'Security token expired. Please try again.';
+        header('Location: /signup');
+        exit;
+    }
+    $res = $userAuth->register($_POST);
+    if (empty($res['ok'])) {
+        $_SESSION['user_auth_error'] = $res['error'] ?? 'Registration failed.';
+        header('Location: /signup');
+        exit;
+    }
+    header('Location: /account');
+    exit;
+});
+
+$router->get('/account', static function () use ($view, $shared, $userAuth): void {
+    if (!$userAuth->isAuthenticated()) {
+        header('Location: /login');
+        exit;
+    }
+    $user = $userAuth->currentUser();
+    $view->render('public/account', $shared([
+        'pageTitle' => 'My Account — WELDO',
+        'metaDescription' => 'WELDO member account dashboard.',
+        'portalUser' => $user,
+        'userLeads' => $userAuth->getUserLeads((string)($user['email'] ?? '')),
+    ]));
+});
+
+$router->post('/logout', static function () use ($userAuth): void {
+    if (App\Core\Security::verifyCsrf($_POST['_weldo_csrf'] ?? null)) {
+        $userAuth->logout();
+    }
+    header('Location: /login');
+    exit;
 });
 
 // -------------------- ADMIN ROUTES (/admin) --------------------

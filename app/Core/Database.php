@@ -66,7 +66,29 @@ final class Database
                 self::bootstrapSqlite(self::$instance);
             } else {
                 self::$instance->exec("
-                    CREATE TABLE IF NOT EXISTS testimonials (
+                    CREATE TABLE IF NOT EXISTS website_users (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        full_name TEXT NOT NULL,
+                        business_name TEXT,
+                        phone TEXT,
+                        email TEXT NOT NULL UNIQUE,
+                        password_hash TEXT NOT NULL,
+                        is_active INTEGER NOT NULL DEFAULT 1,
+                        last_login_at TEXT,
+                        created_at TEXT DEFAULT CURRENT_TIMESTAMP
+                    );
+                    CREATE TABLE IF NOT EXISTS website_users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                full_name TEXT NOT NULL,
+                business_name TEXT,
+                phone TEXT,
+                email TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                is_active INTEGER NOT NULL DEFAULT 1,
+                last_login_at TEXT,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            );
+            CREATE TABLE IF NOT EXISTS testimonials (
                         id INTEGER PRIMARY KEY AUTOINCREMENT,
                         client_name TEXT NOT NULL,
                         company_name TEXT NOT NULL,
@@ -87,6 +109,7 @@ final class Database
                         created_at TEXT DEFAULT CURRENT_TIMESTAMP
                     );
                 ");
+                self::seedDemoWebsiteUser(self::$instance);
             }
 
             return self::$instance;
@@ -264,6 +287,17 @@ final class Database
                 setting_group TEXT NOT NULL DEFAULT 'general',
                 updated_at TEXT DEFAULT CURRENT_TIMESTAMP
             );
+            CREATE TABLE IF NOT EXISTS website_users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                full_name TEXT NOT NULL,
+                business_name TEXT,
+                phone TEXT,
+                email TEXT NOT NULL UNIQUE,
+                password_hash TEXT NOT NULL,
+                is_active INTEGER NOT NULL DEFAULT 1,
+                last_login_at TEXT,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            );
             CREATE TABLE IF NOT EXISTS testimonials (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 client_name TEXT NOT NULL,
@@ -313,6 +347,8 @@ final class Database
         $adminHash = password_hash('WeldoAdmin@2026', PASSWORD_DEFAULT);
         $pdo->prepare('INSERT OR IGNORE INTO admin_users (role_id, full_name, email, phone, password_hash, is_active) VALUES (1, ?, ?, ?, ?, 1)')
             ->execute(['WELDO Super Admin', 'admin@weldo.in', '+91 00000 00000', $adminHash]);
+
+        self::seedDemoWebsiteUser($pdo);
 
         // Seed Official 4 Products from config/catalogue.php
         $catalogue = require BASE_PATH . '/config/catalogue.php';
@@ -421,5 +457,12 @@ final class Database
         foreach ($posts as $bp) {
             $bStmt->execute($bp);
         }
+    }
+
+    private static function seedDemoWebsiteUser(PDO $pdo): void
+    {
+        $demoHash = password_hash('WeldoDemo@2026', PASSWORD_DEFAULT);
+        $pdo->prepare('INSERT OR IGNORE INTO website_users (full_name, business_name, phone, email, password_hash, is_active) VALUES (?, ?, ?, ?, ?, 1)')
+            ->execute(['Demo Business Owner', 'WELDO Demo Enterprises', '+91 98765 43210', 'demo@weldo.in', $demoHash]);
     }
 }

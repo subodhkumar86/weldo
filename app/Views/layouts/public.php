@@ -120,8 +120,12 @@
       </nav>
 
       <div class="header-actions">
-        <a href="<?= e($settings['customer_login_url'] ?? 'https://panel.weldo.in') ?>" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Customer Login</a>
-        <a href="/contact-sales" class="btn btn-outline">Contact Sales</a>
+        <?php if (!empty($_SESSION['weldo_user']['id'])): ?>
+          <a href="/account" class="btn btn-outline">My Account</a>
+        <?php else: ?>
+          <a href="/login" class="btn btn-ghost">Login</a>
+          <a href="/signup" class="btn btn-outline">Sign Up</a>
+        <?php endif; ?>
         <a href="/book-demo" class="btn btn-primary">Book a Demo</a>
         <button type="button" class="mobile-menu-btn" data-mobile-toggle aria-expanded="false" aria-label="Toggle navigation">Menu</button>
       </div>
@@ -131,12 +135,19 @@
       <ul>
         <li><a href="/">Home</a></li>
         <li><a href="/products">Official Products (4)</a></li>
+        <li><a href="/solutions">Solutions</a></li>
         <li><a href="/industries">Industries</a></li>
         <li><a href="/pricing">Annual Pricing</a></li>
         <li><a href="/blog">Resources &amp; Blog</a></li>
         <li><a href="/about">About WELDO</a></li>
         <li><a href="/contact">Contact</a></li>
-        <li><a href="<?= e($settings['customer_login_url'] ?? 'https://panel.weldo.in') ?>" target="_blank" rel="noopener noreferrer">Customer Login (panel.weldo.in)</a></li>
+        <?php if (!empty($_SESSION['weldo_user']['id'])): ?>
+          <li><a href="/account">My Account (<?= e($_SESSION['weldo_user']['full_name'] ?? 'Member') ?>)</a></li>
+        <?php else: ?>
+          <li><a href="/login">Login (Demo Credentials Inside)</a></li>
+          <li><a href="/signup">Create Account (Sign Up)</a></li>
+        <?php endif; ?>
+        <li><a href="<?= e($settings['customer_login_url'] ?? 'https://panel.weldo.in') ?>" target="_blank" rel="noopener noreferrer">Customer App (panel.weldo.in) &nearr;</a></li>
       </ul>
     </div>
   </header>

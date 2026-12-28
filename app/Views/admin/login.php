@@ -19,6 +19,20 @@
       <div class="adm-flash adm-flash-err"><?= e($error) ?></div>
     <?php endif; ?>
 
+    <!-- Visible Demo Admin Credentials for Reviewers -->
+    <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:0.82rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+        <strong style="color:#1E40AF;">Demo Admin Credentials</strong>
+        <button type="button" class="adm-btn adm-btn-primary" style="padding:4px 9px;font-size:0.74rem;" onclick="document.getElementById('email').value='admin@weldo.in';document.getElementById('password').value='WeldoAdmin@2026';">
+          Auto-Fill
+        </button>
+      </div>
+      <div style="color:#1E3A8A;line-height:1.55;">
+        <strong>ID:</strong> <code>admin@weldo.in</code><br>
+        <strong>Password:</strong> <code>WeldoAdmin@2026</code>
+      </div>
+    </div>
+
     <form method="POST" action="/admin/login" style="display:grid;gap:14px;">
       <input type="hidden" name="_weldo_csrf" value="<?= e(App\Core\Security::csrfToken()) ?>">
       <div class="adm-field">
