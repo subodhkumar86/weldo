@@ -38,6 +38,7 @@ App\Core\Security::initSession($config['security']['session_name'] ?? 'WELDO_SID
 $pdo = App\Core\Database::connect($config['database'] ?? []);
 $siteData = new App\Services\SiteDataService($pdo, $fallbackCatalogue);
 $leadService = new App\Services\LeadService($pdo);
+$notifier = new App\Services\NotificationService($config['mail'] ?? []);
 $adminAuth = new App\Services\AdminAuthService($pdo, $config['security'] ?? []);
 $adminData = new App\Services\AdminDataService($pdo);
 $view = new App\Core\View(BASE_PATH . '/app/Views');
@@ -132,6 +133,7 @@ $router->get('/products/{slug}', static function (array $params) use ($view, $si
         'metaDescription' => $product['seo_description'] ?? $product['summary'],
         'activeNav' => 'products',
         'product' => $product,
+        'productFaqs' => $siteData->getFaqs((int)$product['id']),
         'jsonLd' => $productSchema,
     ]));
 });
@@ -240,6 +242,65 @@ $router->get('/support', static function () use ($view, $shared): void {
     ]));
 });
 
+$router->get('/request-quote', static function () use ($view, $shared): void {
+    $view->render('public/lead-page', $shared([
+        'pageTitle' => 'Request a Quote | WELDO',
+        'metaDescription' => 'Request a tailored annual cloud software quote for WELDO products, user limits, and eligible promotional discounts.',
+        'activeNav' => 'pricing',
+        'crumbLabel' => 'Request a Quote',
+        'heroEyebrow' => 'Commercial Proposal Desk',
+        'heroHeading' => 'Request a Custom Software Quote',
+        'heroLead' => 'Share your team size and preferred WELDO product. We will prepare a clear annual subscription quote with 50/50 payment milestones.',
+        'formType' => 'quote',
+        'formHeading' => 'Request a Quote',
+    ]));
+});
+
+$router->get('/partnership', static function () use ($view, $shared): void {
+    $view->render('public/lead-page', $shared([
+        'pageTitle' => 'Partner With WELDO | Business & Channel Partnerships',
+        'metaDescription' => 'Explore reseller, implementation, and channel partnerships with WELDO.',
+        'activeNav' => 'company',
+        'crumbLabel' => 'Partnership Enquiry',
+        'heroEyebrow' => 'Partner Ecosystem',
+        'heroHeading' => 'Partner With WELDO',
+        'heroLead' => 'Work with WELDO to bring practical 100% cloud-based billing, CRM, inventory ERP, and HRMS software to businesses in your network.',
+        'formType' => 'partnership',
+        'formHeading' => 'Partnership Enquiry',
+    ]));
+});
+
+$router->get('/careers', static function () use ($view, $shared): void {
+    $view->render('public/lead-page', $shared([
+        'pageTitle' => 'Careers at WELDO',
+        'metaDescription' => 'Submit a career enquiry to join the WELDO technology and business software team.',
+        'activeNav' => 'company',
+        'crumbLabel' => 'Careers',
+        'heroEyebrow' => 'Join WELDO',
+        'heroHeading' => 'Build Practical Business Software With Us',
+        'heroLead' => 'Interested in engineering, product, or business software sales? Share your profile and areas of interest below.',
+        'formType' => 'career',
+        'formHeading' => 'Career Enquiry',
+    ]));
+});
+
+$router->get('/our-approach', static function () use ($view, $shared): void {
+    $view->render('public/about', $shared([
+        'pageTitle' => 'Our Approach — Reliable Cloud Onboarding | WELDO',
+        'metaDescription' => 'How WELDO delivers 100% cloud-based software with ~2-day guided onboarding and zero installation charges.',
+        'activeNav' => 'company',
+    ]));
+});
+
+$router->get('/guides', static function () use ($view, $siteData, $shared): void {
+    $view->render('public/blog-index', $shared([
+        'pageTitle' => 'Buying Guides & Resources | WELDO',
+        'metaDescription' => 'Practical cloud software guides for choosing Starter, Professional, and Enterprise annual plans.',
+        'activeNav' => 'resources',
+        'posts' => $siteData->getBlogPosts(),
+    ]));
+});
+
 $router->get('/about', static function () use ($view, $shared): void {
     $view->render('public/about', $shared([
         'pageTitle' => 'About WELDO — Smart Software. Better Business.',
@@ -273,11 +334,20 @@ $router->get('/blog/{slug}', static function (array $params) use ($view, $siteDa
         echo 'Article not found.';
         return;
     }
+    $articleSchema = json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => $post['title'],
+        'description' => $post['excerpt'] ?? '',
+        'publisher' => ['@type' => 'Organization', 'name' => 'WELDO'],
+    ], JSON_UNESCAPED_SLASHES);
+
     $view->render('public/blog-detail', $shared([
         'pageTitle' => $post['title'] . ' | WELDO Blog',
         'metaDescription' => $post['excerpt'] ?? '',
         'activeNav' => 'resources',
         'post' => $post,
+        'jsonLd' => $articleSchema,
     ]));
 });
 
@@ -307,7 +377,7 @@ $router->get('/legal/{slug}', static function (array $params) use ($view, $share
 });
 
 // Lead Form Submission (CSRF-protected)
-$router->post('/enquiry/submit', static function () use ($leadService): void {
+$router->post('/enquiry/submit', static function () use ($leadService, $notifier): void {
     $redirect = (string)($_POST['redirect_to'] ?? '/contact');
     if (!str_starts_with($redirect, '/')) {
         $redirect = '/contact';
@@ -323,6 +393,9 @@ $router->post('/enquiry/submit', static function () use ($leadService): void {
     }
 
     $result = $leadService->createLead($_POST);
+    if (!empty($result['ok'])) {
+        $notifier->notifyNewLead(array_merge($_POST, ['lead_code' => $result['lead_code'] ?? '']));
+    }
     $_SESSION['lead_flash'] = $result;
     header('Location: ' . $redirect);
     exit;
@@ -338,7 +411,7 @@ $router->get('/robots.txt', static function () use ($config): void {
 $router->get('/sitemap.xml', static function () use ($config, $siteData): void {
     header('Content-Type: application/xml; charset=utf-8');
     $base = rtrim($config['app']['url'] ?? 'https://weldo.in', '/');
-    $urls = ['/', '/products', '/pricing', '/industries', '/about', '/blog', '/faqs', '/book-demo', '/contact-sales', '/contact', '/support'];
+    $urls = ['/', '/products', '/pricing', '/solutions', '/industries', '/about', '/our-approach', '/blog', '/guides', '/faqs', '/book-demo', '/request-quote', '/contact-sales', '/contact', '/support', '/partnership', '/careers'];
     foreach ($siteData->getProducts() as $p) {
         $urls[] = '/products/' . $p['slug'];
     }

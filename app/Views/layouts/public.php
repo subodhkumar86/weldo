@@ -99,7 +99,8 @@
           <li class="nav-item">
             <a href="/blog" class="nav-trigger <?= ($activeNav ?? '') === 'resources' ? 'active' : '' ?>">Resources &#9662;</a>
             <div class="mega-menu mega-sm" role="menu">
-              <a href="/blog" class="mega-link"><span><strong>Blog &amp; Guides</strong><span>Practical insights on cloud business software</span></span></a>
+              <a href="/blog" class="mega-link"><span><strong>Blog &amp; Articles</strong><span>Cloud billing, CRM, ERP &amp; HR insights</span></span></a>
+              <a href="/guides" class="mega-link"><span><strong>Buying Guides</strong><span>Choose the right annual cloud plan</span></span></a>
               <a href="/faqs" class="mega-link"><span><strong>FAQs</strong><span>Pricing, cloud setup &amp; onboarding answers</span></span></a>
               <a href="/support" class="mega-link"><span><strong>Support</strong><span>Submit a support or onboarding request</span></span></a>
             </div>
@@ -109,8 +110,10 @@
             <a href="/about" class="nav-trigger <?= ($activeNav ?? '') === 'company' ? 'active' : '' ?>">Company &#9662;</a>
             <div class="mega-menu mega-sm" role="menu">
               <a href="/about" class="mega-link"><span><strong>About WELDO</strong><span>Smart Software. Better Business.</span></span></a>
-              <a href="/contact" class="mega-link"><span><strong>Contact Us</strong><span>General, sales &amp; partnership enquiries</span></span></a>
-              <a href="/admin" class="mega-link"><span><strong>Admin Portal</strong><span>Internal CMS &amp; Lead CRM login</span></span></a>
+              <a href="/our-approach" class="mega-link"><span><strong>Our Approach</strong><span>How we deliver reliable cloud onboarding</span></span></a>
+              <a href="/partnership" class="mega-link"><span><strong>Partner With Us</strong><span>Reseller &amp; business partnership enquiries</span></span></a>
+              <a href="/careers" class="mega-link"><span><strong>Careers</strong><span>Explore opportunities with WELDO</span></span></a>
+              <a href="/contact" class="mega-link"><span><strong>Contact Us</strong><span>General &amp; sales enquiries</span></span></a>
             </div>
           </li>
         </ul>
@@ -184,8 +187,10 @@
           <h4>Company &amp; Portal</h4>
           <ul>
             <li><a href="/about">About WELDO</a></li>
-            <li><a href="/book-demo">Book a Free Demo</a></li>
-            <li><a href="/contact-sales">Contact Sales</a></li>
+            <li><a href="/our-approach">Our Approach</a></li>
+            <li><a href="/request-quote">Request a Quote</a></li>
+            <li><a href="/partnership">Partnership Enquiry</a></li>
+            <li><a href="/careers">Careers</a></li>
             <li><a href="<?= e($settings['customer_login_url'] ?? 'https://panel.weldo.in') ?>" target="_blank" rel="noopener noreferrer">Customer Login &nearr;</a></li>
             <li><a href="/legal/privacy-policy">Privacy Policy</a></li>
             <li><a href="/legal/terms-of-service">Terms of Service</a></li>

@@ -83,4 +83,15 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', toggleFloating, { passive: true });
     toggleFloating();
   }
+
+  // Form submit loading state (prevents duplicate submissions)
+  document.querySelectorAll('form[action="/enquiry/submit"]').forEach((form) => {
+    form.addEventListener('submit', () => {
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn && !btn.disabled) {
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+      }
+    });
+  });
 });

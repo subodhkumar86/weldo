@@ -1,8 +1,17 @@
+<?php
+$total = (int)$stats['total_leads'];
+$won = (int)$stats['won_leads'];
+$convRate = $total > 0 ? round(($won / $total) * 100, 1) : 0.0;
+?>
 <div class="kpi-grid">
-  <div class="adm-card"><div class="kpi-label">Total Enquiries</div><div class="kpi-value"><?= (int)$stats['total_leads'] ?></div></div>
+  <div class="adm-card"><div class="kpi-label">Total Enquiries</div><div class="kpi-value"><?= $total ?></div></div>
   <div class="adm-card"><div class="kpi-label">New Leads</div><div class="kpi-value" style="color:#1D4ED8;"><?= (int)$stats['new_leads'] ?></div></div>
   <div class="adm-card"><div class="kpi-label">Demo Requests</div><div class="kpi-value" style="color:#0284C7;"><?= (int)$stats['demo_requests'] ?></div></div>
-  <div class="adm-card"><div class="kpi-label">Converted (Won)</div><div class="kpi-value" style="color:#059669;"><?= (int)$stats['won_leads'] ?></div></div>
+  <div class="adm-card"><div class="kpi-label">Pending Follow-Ups</div><div class="kpi-value" style="color:#D97706;"><?= (int)$stats['pending_followups'] ?></div></div>
+  <div class="adm-card"><div class="kpi-label">Converted (Won)</div><div class="kpi-value" style="color:#059669;"><?= $won ?></div></div>
+  <div class="adm-card"><div class="kpi-label">Lost Leads</div><div class="kpi-value" style="color:#DC2626;"><?= (int)$stats['lost_leads'] ?></div></div>
+  <div class="adm-card"><div class="kpi-label">Conversion Rate</div><div class="kpi-value" style="color:#4F46E5;"><?= e((string)$convRate) ?>%</div></div>
+  <div class="adm-card"><div class="kpi-label">Official Products</div><div class="kpi-value">4</div></div>
 </div>
 
 <div class="adm-grid-2" style="margin-bottom:24px;">

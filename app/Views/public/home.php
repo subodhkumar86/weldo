@@ -135,6 +135,39 @@ $miniWidgets = [
   </div>
 </section>
 
+<!-- SECTION 2B: BUSINESS CHALLENGES SOLVED -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Operational Challenges Solved</span>
+      <h2>Replace Disconnected Tools With One Dependable Cloud Brand</h2>
+      <p>Manual registers and scattered spreadsheets hold growing businesses back. WELDO solves the everyday friction that slows teams down.</p>
+    </div>
+    <div class="grid-4">
+      <div class="card">
+        <span class="workflow-step-num">01</span>
+        <h3 style="margin:0 0 8px;font-size:1.06rem;">Disconnected Operations</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Unify billing, customer relationships, inventory, and workforce management under one cloud-based software family.</p>
+      </div>
+      <div class="card">
+        <span class="workflow-step-num">02</span>
+        <h3 style="margin:0 0 8px;font-size:1.06rem;">Billing &amp; Account Friction</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Eliminate slow manual invoicing and unclear customer account histories with organized cloud billing records.</p>
+      </div>
+      <div class="card">
+        <span class="workflow-step-num">03</span>
+        <h3 style="margin:0 0 8px;font-size:1.06rem;">Inventory Blind Spots</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Replace manual stock sheets with structured inventory tracking and manufacturing operational coordination.</p>
+      </div>
+      <div class="card">
+        <span class="workflow-step-num">04</span>
+        <h3 style="margin:0 0 8px;font-size:1.06rem;">Workforce Overhead</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Move people records out of scattered spreadsheets into a structured HRMS workspace built for productivity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- SECTION 3: OFFICIAL 4-PRODUCT BENTO SHOWCASE -->
 <section id="products" class="section">
   <div class="container">
@@ -279,6 +312,61 @@ $miniWidgets = [
         <a href="/pricing" class="btn btn-outline btn-lg" style="background:#fff;color:#091326;border:0;">View Eligible Plans &rarr;</a>
       </div>
     <?php endif; ?>
+  </div>
+</section>
+
+<!-- SECTION 6B: WHY WELDO + 4-STEP ONBOARDING + PRICING INTRO -->
+<section class="section">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">How WELDO Works</span>
+      <h2>Go Live in Four Clear Steps — Zero Installation Charges</h2>
+      <p>Choose Starter, Professional, or Enterprise annual cloud plans with approximately 2-day onboarding and a balanced 50/50 payment plan.</p>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:44px;">
+      <div class="card">
+        <span class="workflow-step-num">01</span>
+        <h3 style="margin:0 0 6px;font-size:1.05rem;">Select Your Software</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Pick from our 4 official cloud software products and Starter, Professional, or Enterprise annual tiers.</p>
+      </div>
+      <div class="card">
+        <span class="workflow-step-num">02</span>
+        <h3 style="margin:0 0 6px;font-size:1.05rem;">Discuss Requirements</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Walk through your workflow on a free demo and confirm user limits, inclusions, and offer eligibility.</p>
+      </div>
+      <div class="card">
+        <span class="workflow-step-num">03</span>
+        <h3 style="margin:0 0 6px;font-size:1.05rem;">~2-Day Cloud Setup</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Pay 50% before installation with zero separate installation charges while our team configures your workspace.</p>
+      </div>
+      <div class="card">
+        <span class="workflow-step-num">04</span>
+        <h3 style="margin:0 0 6px;font-size:1.05rem;">Start Managing</h3>
+        <p style="margin:0;font-size:0.9rem;color:var(--ink-500);">Complete the remaining 50% after installation and run your business smoothly from the cloud.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="eyebrow">Starter Tier</span>
+        <h3 style="margin:0 0 6px;font-size:1.2rem;">For Small &amp; Growing Teams</h3>
+        <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-500);flex:1;">Annual cloud plans starting from ₹5,000/year to replace manual spreadsheets with structured operations.</p>
+        <a href="/pricing" style="font-weight:700;color:var(--blue-700);font-size:0.9rem;">Compare Starter Plans &rarr;</a>
+      </div>
+      <div class="card card-highlighted">
+        <span class="eyebrow">Professional Tier</span>
+        <h3 style="margin:0 0 6px;font-size:1.2rem;">For Expanding Businesses</h3>
+        <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-500);flex:1;">Annual cloud plans from ₹9,000–₹18,000/year built for active multi-member coordination and higher volume.</p>
+        <a href="/pricing" style="font-weight:700;color:var(--blue-700);font-size:0.9rem;">Compare Professional Plans &rarr;</a>
+      </div>
+      <div class="card">
+        <span class="eyebrow">Enterprise Tier</span>
+        <h3 style="margin:0 0 6px;font-size:1.2rem;">For Established Organizations</h3>
+        <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-500);flex:1;">Annual cloud plans from ₹15,000–₹30,000/year designed for broader operational scale and tailored onboarding.</p>
+        <a href="/pricing" style="font-weight:700;color:var(--blue-700);font-size:0.9rem;">Compare Enterprise Plans &rarr;</a>
+      </div>
+    </div>
   </div>
 </section>
 

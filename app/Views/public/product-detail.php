@@ -149,15 +149,71 @@ $isPromoEligible = !empty($promotion) && in_array((int)$product['id'], $promoIds
             <?php foreach ($product['comparison_rows'] as $row): ?>
               <tr>
                 <td><strong><?= e($row['feature_label']) ?></strong></td>
-                <td><?= !empty($row['is_verified']) ? e($row['starter_value']) : '<span class="tag-cms">' . e(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['starter_value'])) . '</span>' ?></td>
-                <td><?= !empty($row['is_verified']) ? e($row['professional_value']) : '<span class="tag-cms">' . e(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['professional_value'])) . '</span>' ?></td>
-                <td><?= !empty($row['is_verified']) ? e($row['enterprise_value']) : '<span class="tag-cms">' . e(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['enterprise_value'])) . '</span>' ?></td>
+                <td><?= !empty($row['is_verified']) ? e($row['starter_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['starter_value']))) . '</span>' ?></td>
+                <td><?= !empty($row['is_verified']) ? e($row['professional_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['professional_value']))) . '</span>' ?></td>
+                <td><?= !empty($row['is_verified']) ? e($row['enterprise_value']) : '<span class="tag-cms">' . e(trim(str_replace([' / CMS Editable', '(CMS Editable)'], '', $row['enterprise_value']))) . '</span>' ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>
         </table>
       </div>
     <?php endif; ?>
+
+    <!-- I. Optional Add-ons & Integrations -->
+    <div class="card" style="margin-top:28px;background:var(--bg-subtle);">
+      <span class="eyebrow">Optional Add-Ons &amp; Integrations</span>
+      <h3 style="margin:0 0 8px;font-size:1.2rem;">Need Additional Users or Third-Party Integrations?</h3>
+      <p style="margin:0;color:var(--ink-500);font-size:0.93rem;">
+        Additional user packages, WhatsApp Business API integrations, and third-party connectors may carry separate charges based on your business scope. Confirm exact add-on options with our team during your demo.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- J. Product FAQs -->
+<?php if (!empty($productFaqs)): ?>
+<section class="section section-muted">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Questions &amp; Answers</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <?php foreach ($productFaqs as $idx => $faq): ?>
+        <div class="faq-item <?= $idx === 0 ? 'open' : '' ?>">
+          <button type="button" class="faq-q" aria-expanded="<?= $idx === 0 ? 'true' : 'false' ?>">
+            <span><?= e($faq['question']) ?></span>
+            <span style="color:var(--blue-700);font-size:1.2rem;">+</span>
+          </button>
+          <div class="faq-a"><?= e($faq['answer']) ?></div>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
+<!-- K. Related Official Products -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Explore the Official WELDO Suite</span>
+      <h2>Related Cloud Software Products</h2>
+    </div>
+    <div class="grid-3">
+      <?php foreach ($products as $rel): ?>
+        <?php if ($rel['slug'] === $product['slug']) continue; ?>
+        <article class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <span class="icon-badge" style="width:38px;height:38px;background:<?= e($rel['badge_bg']) ?>;"><?= product_icon($rel['slug'], $rel['accent']) ?></span>
+            <span style="font-size:0.8rem;font-weight:700;color:var(--ink-500);">From <?= inr($rel['plans'][0]['price']) ?>/yr</span>
+          </div>
+          <h3 style="margin:0 0 6px;font-size:1.15rem;"><?= e($rel['name']) ?></h3>
+          <p style="margin:0 0 16px;font-size:0.89rem;color:var(--ink-500);flex:1;"><?= e($rel['tagline']) ?></p>
+          <a href="/products/<?= e($rel['slug']) ?>" class="btn btn-outline btn-sm" style="align-self:flex-start;">Explore Product &rarr;</a>
+        </article>
+      <?php endforeach; ?>
+    </div>
   </div>
 </section>
 
